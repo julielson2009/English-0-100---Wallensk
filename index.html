@@ -1,0 +1,778 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>English 0–100 · Wallensk</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: base Wallensk (nav fixa com blur, hero com título rotativo, marquee, cartões com linha fina) em preto e branco. Cor só nas correções. */
+:root{
+  --bg:#ffffff;--bg2:#f3f3f3;--fg:#0a0a0a;--mut:#666;--line:rgba(0,0,0,.12);--card:rgba(0,0,0,.03);
+  --cv:#d0142c;--cp:#0b5bd3;--cn:#0a8a3c;--ca:#c45a00;--cd:#7b35d6;--cr:#c2127a;
+  --display:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#050505;--bg2:#111;--fg:#f4f4f4;--mut:#9a9a9a;--line:rgba(255,255,255,.14);--card:rgba(255,255,255,.04);
+  --cv:#ff5b6b;--cp:#5aa8ff;--cn:#4fdc7c;--ca:#ffa64a;--cd:#b48cff;--cr:#ff6fc0;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#050505;--bg2:#111;--fg:#f4f4f4;--mut:#9a9a9a;--line:rgba(255,255,255,.14);--card:rgba(255,255,255,.04);
+  --cv:#ff5b6b;--cp:#5aa8ff;--cn:#4fdc7c;--ca:#ffa64a;--cd:#b48cff;--cr:#ff6fc0;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--display);font-size:16px;line-height:1.55;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+#sp{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:3px;background:var(--fg);transform-origin:0 50%;transform:scaleX(0);z-index:40}
+
+/* nav */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
+.logo{font-weight:800;font-size:1.2rem;letter-spacing:-.03em;display:flex;align-items:center;gap:8px}
+.logo i{width:12px;height:12px;background:var(--fg);display:inline-block;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;color:var(--mut);font-size:.92rem}
+nav ul a:hover{color:var(--fg)}
+@media(max-width:760px){nav ul{display:none}}
+.btn{font:inherit;display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;background:var(--fg);color:var(--bg);border:1px solid var(--fg);cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s;box-shadow:0 12px 40px -14px var(--fg)}
+.btn:hover{box-shadow:0 18px 50px -12px var(--fg)}
+.btn.ghost{background:transparent;color:var(--fg);box-shadow:none;border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--fg)}
+.btn.sm{padding:8px 14px;font-size:.88rem}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.icon-btn{font:inherit;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;font-size:18px;transition:transform .4s}
+.icon-btn:hover{transform:rotate(180deg);border-color:var(--fg)}
+
+/* hero */
+.hero{position:relative;padding:92px 0 40px;overflow:hidden;text-align:center}
+#fx{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(55% 50% at 50% 0%,var(--bg2),transparent 70%)}
+.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:0 0 18px}
+h1{font-size:clamp(2.6rem,8.6vw,6.6rem);line-height:.98;letter-spacing:-.05em;font-weight:800;margin:0 0 22px;text-wrap:balance}
+.rot{display:block;height:1.04em;overflow:hidden}
+.rot span{display:block;transition:transform .7s cubic-bezier(.7,0,.2,1)}
+.rot b{display:block;height:1.04em;font-weight:800;-webkit-text-stroke:2px var(--fg);color:transparent}
+.lead{max-width:600px;margin:0 auto 28px;color:var(--mut);font-size:1.12rem}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.type{font-family:var(--mono);font-size:1rem;margin-top:26px;min-height:1.6em;display:inline-block;border-right:2px solid var(--fg);padding-right:4px;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{border-color:transparent}}
+.hero .wrap>*{animation:in .8s both}
+.hero .wrap>:nth-child(2){animation-delay:.1s}.hero .wrap>:nth-child(3){animation-delay:.2s}.hero .wrap>:nth-child(4){animation-delay:.3s}.hero .wrap>:nth-child(5){animation-delay:.4s}
+@keyframes in{from{opacity:0;transform:translateY(24px)}}
+
+/* marquee */
+.mq{border-block:1px solid var(--line);overflow:hidden;padding:14px 0;margin-top:30px}
+.mq div{display:flex;gap:42px;width:max-content;animation:mq 40s linear infinite;font-size:1.3rem;font-weight:600;letter-spacing:-.02em}
+.mq span:nth-child(even){color:var(--mut);font-weight:400}
+.mq:hover div{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section.sec{padding:64px 0 10px}
+h2{font-size:clamp(1.8rem,4.4vw,2.8rem);letter-spacing:-.04em;line-height:1.05;margin:0 0 8px;text-wrap:balance}
+.kick{font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:10px;display:block}
+.sub{color:var(--mut);max-width:62ch;margin:0 0 26px}
+
+/* painel */
+.dash{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.9fr);gap:16px}
+@media(max-width:760px){.dash{grid-template-columns:1fr}}
+.box{border:1px solid var(--line);border-radius:22px;padding:22px;background:var(--card);min-width:0}
+.ringbox{display:flex;align-items:center;gap:20px}
+.ring{width:132px;height:132px;flex:none;position:relative}
+.ring svg{transform:rotate(-90deg);width:100%;height:100%}
+.ring circle{fill:none;stroke-width:10}
+.ring .bg{stroke:var(--line)}.ring .fgc{stroke:var(--fg);stroke-linecap:round;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:2rem;letter-spacing:-.04em}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:480px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}
+.stat b{display:block;font-size:1.9rem;letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:.8rem;color:var(--mut)}
+.coach{margin-top:14px;border:1px solid var(--fg);border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.coach .dot{width:10px;height:10px;border-radius:50%;background:var(--fg);flex:none;margin-top:8px;position:relative}
+.coach .dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--fg);animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{to{transform:scale(3);opacity:0}}
+.coach p{margin:0;font-weight:600}
+.coach small{display:block;color:var(--mut);font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase}
+.goal{display:flex;gap:6px;margin-top:12px}
+.goal i{flex:1;height:8px;border-radius:9px;border:1px solid var(--fg);position:relative;overflow:hidden}
+.goal i.on::after{content:"";position:absolute;inset:0;background:var(--fg);animation:grow .8s cubic-bezier(.2,.8,.2,1) both;transform-origin:0 50%}
+@keyframes grow{from{transform:scaleX(0)}}
+
+/* mapa */
+.mods{display:grid;gap:14px}
+.mod{border:1px solid var(--line);border-radius:22px;padding:16px 18px}
+.mh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.mh .mn{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
+.mh b{font-size:1.15rem;letter-spacing:-.02em}
+.mh .mc{margin-left:auto;font-family:var(--mono);font-size:.8rem;font-variant-numeric:tabular-nums}
+.mh .hov{flex-basis:100%;font-size:.85rem;color:var(--mut);min-height:1.3em}
+.tiles{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.tile{font:inherit;aspect-ratio:1;max-width:100%;border-radius:12px;border:1px solid var(--fg);background:transparent;color:var(--fg);font-weight:700;font-size:clamp(.72rem,1.8vw,1rem);cursor:pointer;position:relative;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,color .25s;animation:pop .5s both;animation-delay:calc(var(--i) * 12ms)}
+@keyframes pop{from{opacity:0;transform:scale(.4) rotate(-14deg)}}
+.tile:hover{transform:translateY(-3px) scale(1.06)}
+.tile.done{background:var(--fg);color:var(--bg)}
+.tile.lock{border-style:dashed;border-color:var(--line);color:var(--mut)}
+.tile.next::after{content:"";position:absolute;inset:-2px;border-radius:12px;border:2px solid var(--fg);animation:rg 1.8s ease-out infinite}
+@keyframes rg{from{transform:scale(.9);opacity:1}to{transform:scale(1.5);opacity:0}}
+.tile.shk{animation:sh .4s}
+
+/* foco */
+.focus{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:640px){.focus{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.tring{width:220px;height:220px;position:relative}
+.tring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.tring circle{fill:none;stroke-width:6}
+.tring .bg{stroke:var(--line)}.tring .fgc{stroke:var(--fg);stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+#timer{position:absolute;inset:0;display:grid;place-items:center;font-size:3rem;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.rules{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:6px}
+.rules li::before{content:"■ ";font-size:.7em}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+
+/* cores */
+.leg{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.chip{border:1px solid currentColor;border-radius:999px;padding:6px 14px;font-size:.9rem;font-weight:600}
+.demo{font-size:clamp(1.4rem,3.6vw,2.2rem);font-weight:600;letter-spacing:-.02em;line-height:1.6;border:1px solid var(--line);border-radius:22px;padding:22px}
+
+.t-v{color:var(--cv)}.t-p{color:var(--cp)}.t-n{color:var(--cn)}.t-a{color:var(--ca)}.t-d{color:var(--cd)}.t-r{color:var(--cr)}
+
+/* correção */
+.fix .w{display:inline-block;position:relative;animation:wIn .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 70ms)}
+.fix .w[data-t]{background:linear-gradient(currentColor,currentColor) left bottom/0% 3px no-repeat;animation:wIn .5s cubic-bezier(.2,.8,.2,1) both,ul .5s forwards;animation-delay:calc(var(--i) * 70ms),calc(var(--i) * 70ms + .3s);cursor:help}
+@keyframes wIn{from{opacity:0;transform:translateY(14px) rotateX(70deg)}}
+@keyframes ul{to{background-size:100% 3px}}
+.fix .w.hit{outline:2px solid currentColor;outline-offset:3px;border-radius:5px}
+.w[data-t]:hover::after{content:attr(data-t);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);font:600 11px/1 var(--mono);background:var(--fg);color:var(--bg);padding:5px 7px;border-radius:6px;white-space:nowrap;z-index:3}
+
+/* overlay da aula */
+#ov{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;clip-path:circle(0px at var(--x,50%) var(--y,50%));transition:clip-path .75s cubic-bezier(.7,0,.2,1)}
+#ov.on{clip-path:circle(150vmax at var(--x,50%) var(--y,50%))}
+.ovbar{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.ovbar .wrap{display:flex;align-items:center;gap:12px;height:58px}
+.ovbar .pips{display:flex;gap:5px;margin-left:auto}
+.pips i{width:26px;height:6px;border-radius:6px;border:1px solid var(--fg);transition:background .4s}
+.pips i.ok{background:var(--fg)}
+.ovbody{max-width:820px;margin:0 auto;padding-block:28px 80px}
+.ovbody h3{font-size:clamp(2rem,6vw,3.6rem);letter-spacing:-.05em;line-height:1;margin:6px 0 18px}
+.rule{font-size:1.2rem;border-left:4px solid var(--fg);padding:6px 0 6px 16px;margin:0 0 22px;max-width:62ch}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:8px}
+@media(max-width:560px){.card{height:84px}.card span{font-size:.95rem;border-radius:14px}.card span+span{font-size:.82rem}}
+.ovbar .kick{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.btn.sm{white-space:nowrap}
+.card{height:110px;perspective:800px;cursor:pointer;border:0;padding:0;background:none;font:inherit;color:inherit;text-align:center}
+.card>div{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,1.4,.4,1);transform-style:preserve-3d}
+.card.f>div{transform:rotateY(180deg)}
+.card span{position:absolute;inset:0;border:1px solid var(--fg);border-radius:18px;display:grid;place-items:center;padding:8px;backface-visibility:hidden;-webkit-backface-visibility:hidden;font-weight:700;font-size:1.15rem;background:var(--bg)}
+.card span+span{transform:rotateY(180deg);background:var(--fg);color:var(--bg);font-weight:600;font-size:1rem}
+.hint{font-size:.85rem;color:var(--mut);margin:6px 0 0}
+.act{border:1px solid var(--line);border-radius:22px;padding:20px;margin-top:22px;transition:border-color .4s}
+.act.ok{border-color:var(--fg)}
+.act header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.act header b{color:var(--fg)}
+.q{font-size:clamp(1.25rem,3vw,1.6rem);font-weight:600;letter-spacing:-.02em;line-height:1.4}
+.blank{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--fg);margin:0 4px;animation:sh2 1.6s ease-in-out infinite}
+@keyframes sh2{50%{opacity:.35}}
+.opts{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 4px}
+.opt{font:inherit;font-size:1.05rem;font-weight:600;padding:12px 20px;border-radius:999px;border:1px solid var(--fg);background:transparent;color:var(--fg);cursor:pointer;transition:transform .2s,background .2s,color .2s}
+.opt:hover:not(:disabled){background:var(--fg);color:var(--bg);transform:translateY(-2px)}
+.opt.right{background:var(--fg);color:var(--bg)}
+.opt.wrong{text-decoration:line-through;opacity:.45}
+.opt kbd{font-family:var(--mono);font-size:.7rem;opacity:.6;margin-right:6px}
+.bank,.line{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;padding:8px;border-radius:16px}
+.line{border:1px dashed var(--fg);margin:12px 0 10px}
+.tok{font:inherit;font-weight:600;font-size:1.05rem;padding:8px 14px;border-radius:12px;border:1px solid var(--fg);background:var(--bg);color:var(--fg);cursor:pointer;animation:tokIn .35s cubic-bezier(.3,1.5,.5,1) both}
+.line .tok{background:var(--fg);color:var(--bg)}
+@keyframes tokIn{from{transform:scale(.3);opacity:0}}
+.pt{color:var(--mut);margin:4px 0 0}
+.inp{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.inp input{font:inherit;font-size:1.1rem;flex:1;min-width:0;padding:12px 18px;border-radius:999px;border:1px solid var(--fg);background:transparent;color:var(--fg)}
+.msg{font-weight:700;min-height:1.5em;margin:12px 0 0}
+.fix{font-size:clamp(1.3rem,3.2vw,1.8rem);font-weight:600;letter-spacing:-.01em;line-height:1.7;border:1px solid var(--fg);border-radius:16px;padding:14px 18px;margin-top:12px;perspective:600px}
+.fix small{display:block;font:400 .78rem/1.4 var(--mono);color:var(--mut);letter-spacing:.06em;margin-top:6px}
+.done-banner{margin-top:26px;border-radius:22px;background:var(--fg);color:var(--bg);padding:24px;display:none;animation:rise .6s cubic-bezier(.2,.8,.2,1)}
+.done-banner.on{display:block}
+.done-banner h4{font-size:1.8rem;letter-spacing:-.04em;margin:0 0 6px}
+.done-banner .btn{background:var(--bg);color:var(--fg);border-color:var(--bg);margin-top:12px}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+.shake{animation:sh .45s}
+@keyframes sh{20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.pulse{animation:pp .5s}@keyframes pp{50%{transform:scale(1.025)}}
+.cf{position:fixed;width:9px;height:9px;pointer-events:none;z-index:60}
+
+
+/* biblioteca */
+.libhead{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.libhead .cnt{margin-left:auto;font-family:var(--mono);font-size:.8rem;font-variant-numeric:tabular-nums}
+.fch{font:inherit;font-size:.88rem;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;transition:.25s}
+.fch:hover{border-color:var(--fg)}.fch.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:26px 18px;padding:10px 0 30px;border-bottom:6px solid var(--fg);position:relative}
+@media(max-width:480px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bk{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left;perspective:900px;animation:pop .6s both;animation-delay:calc(var(--i) * 45ms);min-width:0}
+.bk.hide{display:none}
+.cv{position:relative;aspect-ratio:3/4.3;max-width:100%;border-radius:4px 12px 12px 4px;border:1.5px solid var(--fg);background:var(--bg);color:var(--fg);padding:14px 12px 12px 18px;display:flex;flex-direction:column;overflow:hidden;transform-style:preserve-3d;transform-origin:left center;transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s;box-shadow:6px 8px 0 -2px var(--line)}
+.cv::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--fg);opacity:.85}
+.cv::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,color-mix(in srgb,var(--bg) 55%,transparent) 50%,transparent 60%);transform:translateX(-120%);transition:transform .9s}
+.bk:hover .cv,.bk:focus-visible .cv{transform:rotateY(-24deg) translateZ(10px);box-shadow:18px 14px 30px -10px color-mix(in srgb,var(--fg) 45%,transparent)}
+.bk:hover .cv::after{transform:translateX(120%)}
+.cv.inv{background:var(--fg);color:var(--bg)}.cv.inv::before{background:var(--bg)}
+.cv .pt0{position:absolute;inset:0;opacity:.16;pointer-events:none}
+.cv.p0 .pt0{background:repeating-linear-gradient(135deg,currentColor 0 2px,transparent 2px 12px)}
+.cv.p1 .pt0{background:radial-gradient(currentColor 1.4px,transparent 1.6px) 0 0/12px 12px}
+.cv.p2 .pt0{background:repeating-radial-gradient(circle at 100% 100%,currentColor 0 1.5px,transparent 1.5px 14px)}
+.cv.p3 .pt0{background:linear-gradient(currentColor 1px,transparent 1px) 0 0/100% 14px,linear-gradient(90deg,currentColor 1px,transparent 1px) 0 0/14px 100%}
+.cv.p4 .pt0{background:repeating-linear-gradient(0deg,currentColor 0 3px,transparent 3px 9px)}
+.cv .lvb{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;position:relative;padding-right:44px}
+.cv .big{font-size:3.2rem;font-weight:800;letter-spacing:-.06em;line-height:1;margin:auto 0 6px;position:relative}
+.cv .ttl{font-weight:800;font-size:.95rem;line-height:1.15;letter-spacing:-.02em;position:relative;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.bk .meta{margin-top:10px;font-size:.8rem;color:var(--mut);line-height:1.35}
+.bk .meta b{display:block;color:var(--fg);font-size:.86rem}
+.st{display:inline-block;font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid currentColor;border-radius:999px;padding:2px 7px;margin-top:6px}
+.bk .now{position:absolute;top:10px;right:-30px;transform:rotate(35deg);background:var(--bg);color:var(--fg);border:1px solid var(--fg);font:600 .58rem/1 var(--mono);letter-spacing:.1em;padding:4px 32px;z-index:2}
+.cv.inv .now{background:var(--fg);color:var(--bg);border-color:var(--bg)}
+.bkd{display:grid;grid-template-columns:200px minmax(0,1fr);gap:30px;align-items:start}
+@media(max-width:640px){.bkd{grid-template-columns:1fr}.bkd .cvw{max-width:170px}}
+.cvw{perspective:1200px}
+.cvw .cv{animation:openb 1.1s cubic-bezier(.6,0,.2,1) .25s both}
+@keyframes openb{0%{transform:rotateY(0)}45%{transform:rotateY(-70deg)}100%{transform:rotateY(0)}}
+.dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:14px 0 18px;font-size:.92rem}
+.dl dt{color:var(--mut);font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;padding-top:2px}
+.dl dd{margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 18px}
+.tag{font-size:.82rem;border:1px solid var(--line);border-radius:999px;padding:4px 10px;animation:pop .4s both;animation-delay:calc(var(--i) * 30ms)}
+.seg{display:inline-flex;border:1px solid var(--fg);border-radius:999px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg button{font:inherit;font-size:.88rem;font-weight:600;border:0;border-radius:999px;padding:8px 14px;background:transparent;color:var(--fg);cursor:pointer;transition:.25s}
+.seg button.on{background:var(--fg);color:var(--bg)}
+.also{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;font-size:.85rem;color:var(--mut)}
+.also button{font:inherit;font-size:.82rem;font-weight:600;border:1px solid var(--fg);border-radius:999px;padding:5px 11px;background:transparent;color:var(--fg);cursor:pointer}
+.also button:hover{background:var(--fg);color:var(--bg)}
+
+/* leitor de PDF */
+.rd-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.rd-tools .pg{font-family:var(--mono);font-size:.85rem;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:6px}
+.rd-tools input[type=number]{font:inherit;width:64px;padding:6px 8px;border-radius:10px;border:1px solid var(--fg);background:transparent;color:var(--fg);text-align:center}
+.rd-prog{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:16px}
+.rd-prog i{display:block;height:100%;background:var(--fg);width:0;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.rd-stage{perspective:1600px;display:flex;justify-content:center;min-height:300px;overflow-x:auto}
+.rd-stage canvas{display:block;max-width:none;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 30px 60px -30px color-mix(in srgb,var(--fg) 50%,transparent);transform-origin:left center}
+.rd-stage canvas.fwd{animation:flipF .55s cubic-bezier(.3,.7,.2,1)}
+.rd-stage canvas.bwd{animation:flipB .55s cubic-bezier(.3,.7,.2,1)}
+@keyframes flipF{from{transform:rotateY(-35deg) translateX(30px);opacity:.2}}
+@keyframes flipB{from{transform:rotateY(35deg) translateX(-30px);opacity:.2}}
+.rd-empty{border:1px dashed var(--fg);border-radius:22px;padding:24px;max-width:640px;margin:0 auto;text-align:left}
+.rd-empty code{font-family:var(--mono);font-size:.85rem;border:1px solid var(--line);border-radius:6px;padding:2px 6px;word-break:break-all}
+.filebtn{position:relative;overflow:hidden}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.spin{width:34px;height:34px;border:3px solid var(--line);border-top-color:var(--fg);border-radius:50%;animation:spin .8s linear infinite;margin:60px auto}
+footer{margin:70px 0 30px;color:var(--mut);font-size:.82rem;text-align:center;border-top:1px solid var(--line);padding-top:26px}
+
+@supports (animation-timeline:view()){
+  .rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% cover 22%}
+  @keyframes rv{from{opacity:.15;transform:translateY(40px) scale(.98)}}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#ov{clip-path:none}}
+</style>
+
+<div id="sp"></div>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><i></i>wallensk · english</a>
+  <ul><li><a href="#painel">Painel</a></li><li><a href="#mapa">Mapa</a></li><li><a href="#biblioteca">Biblioteca</a></li><li><a href="#foco">Foco</a></li><li><a href="#revisao">Revisão</a></li><li><a href="#cores">Cores</a></li></ul>
+  <button class="icon-btn" id="th" aria-label="Trocar tema">◐</button>
+</div></nav>
+
+<header class="hero" id="top"><canvas id="fx" aria-hidden="true"></canvas><div class="wrap">
+  <p class="eyebrow">Um projeto Wallensk · Plano intensivo 03/12/2026 → 31/01/2027</p>
+  <h1>Inglês do zero<span class="rot"><span id="rot"><b>ao básico.</b><b>à conversa.</b><b>ao trabalho.</b><b>ao código.</b><b>ao 100.</b></span></span></h1>
+  <p class="lead">100 aulas, 300 atividades e correção colorida por classe de palavra. 60 dias, 2 aulas por dia. Sem desculpa.</p>
+  <div class="cta"><button class="btn mag" id="go">Começar aula 1 →</button><a class="btn ghost" href="#mapa">Ver as 100 aulas</a></div>
+  <div class="type" id="ty"></div>
+</div>
+<div class="mq" aria-hidden="true"><div id="mqd"></div></div>
+</header>
+
+<main class="wrap">
+<section class="sec rv" id="painel">
+  <span class="kick">Painel de disciplina</span>
+  <h2>Constância vence talento.</h2>
+  <p class="sub">O plano exige 2 aulas por dia. O painel mostra se você está cumprindo, e o treinador avisa quando não está.</p>
+  <div class="dash">
+    <div class="box ringbox">
+      <div class="ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fgc" id="rg" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg><b id="pct">0%</b></div>
+      <div><strong style="font-size:1.1rem">Trilha 0→100</strong><p class="hint" id="nxt">Próxima: aula 1</p>
+        <div class="goal" id="goal"><i></i><i></i></div><p class="hint" id="gtx">Meta de hoje: 0/2 aulas</p></div>
+    </div>
+    <div class="box">
+      <div class="stats">
+        <div class="stat"><b id="s1">0</b><span>aulas concluídas</span></div>
+        <div class="stat"><b id="s2">0</b><span>dias seguidos</span></div>
+        <div class="stat"><b id="s3">1</b><span>dia do plano (de 60)</span></div>
+        <div class="stat"><b id="s4">0</b><span>aulas esperadas até hoje</span></div>
+        <div class="stat"><b id="s5">–</b><span>aproveitamento</span></div>
+        <div class="stat"><b id="s6">0</b><span>sessões de foco</span></div>
+      </div>
+      <div class="coach"><span class="dot"></span><div><small>Treinador Wallensk</small><p id="coach">Carregando…</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec rv" id="mapa">
+  <span class="kick">Mapa das 100 aulas</span>
+  <h2>Uma aula libera a próxima.</h2>
+  <p class="sub">Cada aula tem regra, cartões com áudio e 3 atividades: escolher, montar a frase e digitar. Só conclui quem acerta as três. Pular etapa não é atalho.</p>
+  <div class="mods" id="mods"></div>
+</section>
+
+<section class="sec rv" id="biblioteca">
+  <span class="kick">Biblioteca de inglês</span>
+  <h2>9 livros na estante. Leia junto com as aulas.</h2>
+  <p class="sub">Todos abrem direto no leitor do site. Cada livro mostra o nível, os assuntos e com quais módulos do site ele combina. Os marcados “para agora” são os do módulo em que você está. Marque o que está lendo: livro aberto na estante não ensina nada.</p>
+  <div class="libhead" id="lf"><button class="fch on" data-f="all">Todos</button><button class="fch" data-f="ini">Iniciante</button><button class="fch" data-f="bas">Básico</button><button class="fch" data-f="int">Intermediário</button><button class="fch" data-f="prova">Leitura e provas</button><button class="fch" data-f="now">Para agora</button><span class="cnt" id="lc">0 lidos · 0 lendo</span></div>
+  <div class="shelf" id="shelf"></div>
+</section>
+
+<section class="sec rv" id="foco">
+  <span class="kick">Modo foco</span>
+  <h2>25 minutos. Nada além do inglês.</h2>
+  <div class="focus">
+    <div class="tring"><svg viewBox="0 0 220 220"><circle class="bg" cx="110" cy="110" r="100"/><circle class="fgc" id="tr" cx="110" cy="110" r="100" stroke-dasharray="628.3" stroke-dashoffset="0"/></svg><div id="timer">25:00</div></div>
+    <div>
+      <ul class="rules"><li>Celular em outro cômodo.</li><li>Sem tradutor. Use o contexto.</li><li>Fale cada frase em voz alta.</li><li>Se sair desta aba, o treinador vai perceber.</li></ul>
+      <div class="row"><button class="btn mag" id="tb">Iniciar foco</button><button class="btn ghost" id="tbr">Zerar</button></div>
+      <p class="msg" id="fm"></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec rv" id="revisao">
+  <span class="kick">Revisão relâmpago</span>
+  <h2>5 perguntas das aulas que você já fez.</h2>
+  <p class="sub">Sem revisão, você esquece metade em uma semana. Faça uma rodada por dia, depois das aulas.</p>
+  <button class="btn mag" id="rvb">Começar revisão</button>
+</section>
+
+<section class="sec rv" id="cores">
+  <span class="kick">Cores da correção</span>
+  <h2>O site é preto e branco. A cor é a gramática.</h2>
+  <p class="sub">Toda resposta corrigida mostra a frase certa com cada palavra colorida pela sua classe. Passe o mouse (ou toque) numa palavra colorida para ver o nome da classe. Verbos em vermelho: é neles que mora a maior parte dos erros.</p>
+  <div class="leg">
+    <span class="chip t-v">verbo · run</span><span class="chip t-p">pronome · she</span><span class="chip t-n">substantivo · book</span><span class="chip t-a">adjetivo · happy</span><span class="chip t-d">advérbio · always</span><span class="chip t-r">preposição · on</span>
+  </div>
+  <div class="demo fix" id="demo"></div>
+</section>
+</main>
+
+<footer class="wrap">Um projeto Wallensk · © Julielson Brito Machado<br>“0–100” é uma trilha didática, não uma escala oficial de proficiência. Conteúdo baseado nas apostilas de inglês básico, intermediário, leitura instrumental, ENEM e concursos.</footer>
+
+<div id="ov" hidden role="dialog" aria-modal="true" aria-label="Aula"></div>
+
+<script>
+const MODS=["Primeiros passos","Vocabulário essencial","Presente simples","Presente contínuo e lugares","Passado e futuro","Conversação funcional","Leitura, escuta e opiniões","Estudo e trabalho","Tecnologia e programação","Avançado e prova final"];
+/* [título, regra, cartões en=pt;..., escolha (___|classe), opções a/b/c, índice certo, montar (palavra|classe), tradução, digitar (___|classe), respostas aceitas a/b] */
+const L=[
+["Alfabeto","São 26 letras. O nome da letra não é o som dela: A diz “ei”, E diz “i”, I diz “ai”. Soletrar = spell.","cat=gato;dog=cachorro;book=livro","C-A-T spells ___|n.","cat/cut/cot",0,"How|d do|v you|p spell|v your|p name?|n","Como você soletra seu nome?","B-O-O-K spells ___|n.","book"],
+["Vogais e sons","Som curto ou longo muda o sentido: ship (navio) ≠ sheep (ovelha). No “th”, a língua fica entre os dentes: think.","ship=navio;sheep=ovelha;think=pensar","A ___|n is a big boat.","ship/sheep/shop",0,"The sheep|n is|v on|r the ship.|n","A ovelha está no navio.","I ___|v about you every day. (pensar)","think"],
+["Cumprimentos","Good morning (manhã), good afternoon (tarde), good evening (chegando à noite), good night (despedida, hora de dormir).","Hello=olá;See you later=até logo;How are you?=como vai?","Good ___|n! (são 8h da manhã)","morning/night/evening",0,"I|p am|v fine,|a thank|v you.|p","Estou bem, obrigado.","Good ___|n! (indo dormir)","night"],
+["Apresentar-se","My name is… · I'm from… · I'm a student. Responda “Nice to meet you” com “Nice to meet you too”.","My name is=meu nome é;I'm from=sou de;Nice to meet you=prazer","My name ___|v Ana.","is/are/am",0,"I|p am|v from|r Brazil.|n","Eu sou do Brasil.","Nice to ___|v you.","meet"],
+["Pronomes pessoais","I, you, he, she, it, we, they. Em inglês o sujeito é obrigatório: “It is raining”, nunca só “Is raining”.","she=ela;they=eles / elas;we=nós","Maria is happy. ___|p is very nice.","She/He/It",0,"They|p are|v my|p friends.|n","Eles são meus amigos.","___|p is raining. (sujeito obrigatório)","it"],
+["To be: afirmativa","I am · you / we / they are · he / she / it is. Contrações: I'm, you're, he's, it's.","I'm=eu sou / estou;you're=você é;it's=é (coisa)","I ___|v ready.","am/is/are",0,"We|p are|v very|d happy|a today.|d","Nós estamos muito felizes hoje.","She ___|v a doctor.","is"],
+["To be: negativa","Coloque not depois do verbo: isn't, aren't, I'm not. “Amn't” não existe.","isn't=não é;aren't=não são;I'm not=eu não sou","She ___|v busy today.","isn't/aren't/amn't",0,"They|p are|v not|d at|r home.|n","Eles não estão em casa.","He ___|v here. (negativa contraída)","isn't/is not"],
+["To be: perguntas","Inverta sujeito e verbo: You are ready → Are you ready? Resposta curta: Yes, I am. / No, I'm not.","Are you…?=você é / está…?;Is he…?=ele é…?;Yes, I am=sim, sou","___|v you ready?","Are/Is/Am",0,"Is|v she|p your|p sister?|n","Ela é sua irmã?","___|v they students?","are"],
+["Números e idade","Idade usa to be, não have: I'm 17 years old. Thirteen (13) e thirty (30) mudam pela sílaba forte.","thirteen=treze;thirty=trinta;years old=anos de idade","I ___|v 17 years old.","am/have/has",0,"My|p brother|n is|v twenty|a years|n old.|a","Meu irmão tem vinte anos.","He ___|v 30 years old.","is"],
+["Revisão 1","Cumprimento + nome + origem + idade = apresentação completa. Fale em voz alta três vezes antes de seguir.","Hi=oi;I'm a student=sou estudante;from Brazil=do Brasil","Hi, I ___|v from Brazil.","am/is/are",0,"Hello, my|p name|n is|v Leo.|n","Olá, meu nome é Leo.","___|v you from Brazil?","are"],
+["Artigos a / an / the","a antes de som de consoante, an antes de som de vogal (an hour, a university). The = o / a, algo específico.","an apple=uma maçã;a car=um carro;the sun=o sol","She is ___|x engineer.","an/a/the",0,"I|p have|v an orange|n and a banana.|n","Eu tenho uma laranja e uma banana.","It takes ___|x hour. (artigo)","an"],
+["Plural","Regra geral: + s. Final -s, -sh, -ch, -x: + es (boxes). Irregulares: man → men, child → children, foot → feet.","children=crianças;women=mulheres;boxes=caixas","Two ___|n are playing outside.","children/childs/childrens",0,"The men|n have|v three|a boxes.|n","Os homens têm três caixas.","one foot, two ___|n","feet"],
+["Adjetivos e cores","O adjetivo vem ANTES do substantivo e não vai para o plural: a red car, two red cars.","black=preto;white=branco;red=vermelho","I have two ___|a cars.","red/reds/redes",0,"She|p has|v a big|a black|a dog.|n","Ela tem um cachorro preto grande.","They are ___|a houses. (brancas)","white"],
+["Família e possessivos","my, your, his, her, its, our, their. His = dele, her = dela. Concorda com o dono, não com a coisa.","mother=mãe;father=pai;brother=irmão","Ana loves ___|p father.","her/his/its",0,"Our|p parents|n live|v in|r Recife.|n","Nossos pais moram em Recife.","John and ___|p wife are here. (dele)","his"],
+["Demonstrativos","this / these = perto (singular / plural). that / those = longe (singular / plural).","this=este / esta;these=estes;those=aqueles","___|p books here are mine.","These/This/That",0,"That|p car|n is|v very|d old.|a","Aquele carro é muito velho.","___|p is my phone, here in my hand.","this"],
+["There is / there are","There is (singular) e there are (plural) = há / existe. Pergunta: Is there…? Are there…?","there is=há (um);there are=há (vários);Is there…?=tem…?","There ___|v two cats in the garden.","are/is/be",0,"There|p is|v a bank|n near|r here.|d","Há um banco perto daqui.","___|v there a pharmacy near here?","is"],
+["Dias e meses","Dias e meses sempre com maiúscula. on Monday, in December, on December 3rd.","Monday=segunda-feira;Saturday=sábado;December=dezembro","My birthday is ___|r July.","in/on/at",0,"I|p study|v English|n on|r Mondays.|n","Eu estudo inglês às segundas.","See you ___|r Friday!","on"],
+["Horas","What time is it? It's seven o'clock. 7:30 = half past seven. Para horários use at: at 8 p.m.","o'clock=hora exata;half past=e meia;quarter to=quinze para","The class starts ___|r 8 o'clock.","at/in/on",0,"It|p is|v half|n past|r ten.|n","São dez e meia.","What ___|n is it?","time"],
+["Preposições de lugar","in = dentro (in the box, in Brazil). on = sobre superfície (on the table). at = ponto específico (at school, at home).","under=embaixo de;next to=ao lado de;between=entre","The keys are ___|r the table.","on/in/at",0,"My|p cat|n is|v under|r the bed.|n","Meu gato está embaixo da cama.","She is ___|r school now.","at"],
+["Revisão 2","Artigo + adjetivo + substantivo + preposição: There is a black cat on the sofa.","sofa=sofá;kitchen=cozinha;garden=jardim","There ___|v three old books on the shelf.","are/is/am",0,"There|p is|v an old|a lamp|n in|r the kitchen.|n","Há uma luminária velha na cozinha.","These ___|v my sisters.","are"],
+["Presente simples","Hábitos e verdades: I work, you work, we work. Sem to be junto: “I work”, nunca “I am work”.","work=trabalhar;study=estudar;live=morar","I ___|v English every day.","study/am study/studying",0,"We|p play|v soccer|n on|r Sundays.|n","Nós jogamos futebol aos domingos.","They ___|v in São Paulo. (morar)","live"],
+["3ª pessoa: -s","He / she / it ganha -s: she works. Final -o, -sh, -ch, -x: -es (goes, watches). Consoante + y: -ies (studies). have → has.","goes=vai;watches=assiste;has=tem","My father ___|v at night.","works/work/working",0,"She|p watches|v TV|n every|a night.|n","Ela assiste TV toda noite.","He ___|v to school by bus. (go)","goes"],
+["Negativa: don't / doesn't","I / you / we / they don't. He / she / it doesn't. Depois de doesn't o verbo perde o -s: she doesn't work.","don't=não (auxiliar);doesn't=não (3ª pessoa);never=nunca","She doesn't ___|v coffee.","like/likes/liking",0,"He|p does|v not|d eat|v meat.|n","Ele não come carne.","I ___|v understand. (negativa)","don't/do not"],
+["Perguntas: do / does","Do you…? Does she…? O verbo principal fica sem -s: Does he work? Resposta: Yes, he does.","Do you…?=você…?;Does he…?=ele…?;Yes, I do=sim","___|v she speak English?","Does/Do/Is",0,"Do|v you|p live|v near|r here?|d","Você mora perto daqui?","___|v they work on Saturdays?","do"],
+["Advérbios de frequência","always, usually, often, sometimes, rarely, never. Vêm ANTES do verbo principal e DEPOIS do to be: I always study · I am always late.","always=sempre;sometimes=às vezes;rarely=raramente","He is ___|d late. (nunca)","never/ever/always",0,"I|p usually|d wake|v up|r at|r six.|n","Eu geralmente acordo às seis.","I ___|d eat fast food. (nunca)","never"],
+["Rotina diária","wake up, get up, have breakfast, go to work, have lunch, go to bed. Em refeições, have = tomar / comer.","wake up=acordar;have lunch=almoçar;go to bed=ir dormir","I ___|v breakfast at 7.","have/take/do",0,"She|p goes|v to|r bed|n at|r eleven.|n","Ela vai dormir às onze.","I ___|v up at six. (acordar)","wake"],
+["Wh-questions","What (o quê), Where (onde), When (quando), Who (quem), Why (por quê), How (como). Ordem: Wh + do / does + sujeito + verbo.","where=onde;why=por quê;how=como","___|d do you live? In Recife.","Where/When/Who",0,"What|p time|n do|v you|p start|v work?|n","A que horas você começa a trabalhar?","___|d do you study English? Because I want a better job.","why"],
+["Pronomes objeto","Sujeito → objeto: I → me, he → him, she → her, we → us, they → them. O objeto vem depois do verbo ou da preposição: Call me.","me=me / mim;him=ele / o;them=eles / os","I love ___|p. (ela)","her/she/hers",0,"Please|d call|v me|p tomorrow.|d","Por favor, me ligue amanhã.","Tell ___|p the truth. (eles)","them"],
+["Like + -ing","Depois de like, love, hate e enjoy use verbo + -ing: I like reading. run → running (dobra a consoante).","reading=ler (atividade);swimming=nadar;cooking=cozinhar","She enjoys ___|v.","dancing/dance/to dancing",0,"They|p hate|v waking|v up|r early.|d","Eles odeiam acordar cedo.","I love ___|v to music. (listen + -ing)","listening"],
+["Revisão 3","Presente simples completo: afirmativa (she works), negativa (she doesn't work), pergunta (does she work?).","every day=todo dia;on weekends=nos fins de semana;usually=geralmente","Where ___|v your brother work?","does/do/is",0,"My|p sister|n doesn't|v like|v coffee.|n","Minha irmã não gosta de café.","He ___|d goes to the gym. (sempre)","always"],
+["Presente contínuo","Ação acontecendo agora: am / is / are + verbo-ing. I'm studying now. Look! It's raining.","now=agora;right now=neste momento;Look!=olha!","Shh! The baby ___|v.","is sleeping/sleeps/sleeping",0,"I|p am|v reading|v a book|n now.|d","Estou lendo um livro agora.","They are ___|v TV right now. (watch)","watching"],
+["Contínuo: negativa e pergunta","Negativa: I'm not working. Pergunta: Are you working? What are you doing?","What are you doing?=o que você está fazendo?;I'm not=não estou;Are you…?=você está…?","What ___|v you doing?","are/do/is",0,"She|p is|v not|d listening|v to|r me.|p","Ela não está me ouvindo.","___|v he working today?","is"],
+["Simples x contínuo","Simples = rotina (I work every day). Contínuo = agora ou temporário (I'm working now). Verbos de estado (know, like, want) não vão para -ing.","know=saber;want=querer;need=precisar","I ___|v the answer.","know/am knowing/knowing",0,"He|p usually|d drives,|v but today|d he|p is|v walking.|v","Ele geralmente dirige, mas hoje está andando.","She ___|v French every Monday. (study)","studies"],
+["Can / can't","can = poder / saber fazer. Igual para todas as pessoas e sem to: She can swim (nunca “cans” ou “can to”).","can=pode / sabe;can't=não pode;Can I…?=posso…?","She ___|v speak three languages.","can/cans/can to",0,"Can|v you|p help|v me,|p please?|d","Você pode me ajudar, por favor?","I ___|v swim. (não sei)","can't/cannot"],
+["Imperativo","Ordens e instruções: verbo puro. Open the door. Negativo: Don't + verbo. Don't give up!","open=abrir;close=fechar;don't=não (ordem)","___|v up! Keep studying.","Don't give/Not give/No give",0,"Turn|v off|r your|p phone|n now.|d","Desligue seu celular agora.","___|v the window, please. (fechar)","close"],
+["Cidade e direções","Go straight = siga reto. Turn left / right = vire à esquerda / direita. It's next to the bank. It's across from the park.","turn left=vire à esquerda;go straight=siga reto;across from=em frente a","Excuse me, ___|d is the station?","where/what/who",0,"Turn|v right|d at|r the corner.|n","Vire à direita na esquina.","Go ___|d ahead for two blocks. (reto)","straight"],
+["Contáveis e incontáveis","Contáveis têm plural (apples). Incontáveis não: water, money, information, advice. “Informations” não existe.","water=água;money=dinheiro;advice=conselho","I need some ___|n.","information/informations/an information",0,"We|p need|v more|a rice|n and two|a apples.|n","Precisamos de mais arroz e duas maçãs.","Can you give me some ___|n? (conselho)","advice"],
+["Some / any","some = afirmativas e ofertas (Would you like some tea?). any = negativas e perguntas (I don't have any money).","some=algum / um pouco;any=nenhum / algum;no=nenhum","I don't have ___|a money.","any/some/no",0,"Would|v you|p like|v some|a coffee?|n","Você gostaria de um café?","There is ___|a milk in the fridge. (afirmativa)","some"],
+["How much / how many","How many + contável no plural (how many books). How much + incontável e preço (how much water? how much is it?).","How much is it?=quanto custa?;How many…?=quantos…?;cheap=barato","How ___|a people are here?","many/much/lot",0,"How|d much|a sugar|n do|v you|p want?|v","Quanto açúcar você quer?","How ___|a is this shirt? (preço)","much"],
+["Revisão 4","Contínuo para agora, can para habilidade, some / any para quantidade. Identifique cada classe pela cor na correção.","menu=cardápio;bill=conta;order=pedir","Can I ___|v the bill, please?","have/having/to have",0,"They|p are|v eating|v some|a pizza|n now.|d","Eles estão comendo pizza agora.","Are there ___|a eggs in the fridge?","any"],
+["Was / were","Passado do to be: I / he / she / it was. You / we / they were. Negativa: wasn't, weren't.","was=era / estava;were=eram / estavam;yesterday=ontem","We ___|v at home yesterday.","were/was/are",0,"She|p was|v very|d tired|a last|a night.|n","Ela estava muito cansada ontem à noite.","I ___|v sick last week.","was"],
+["Passado regular","Verbos regulares ganham -ed: work → worked, study → studied, stop → stopped. Mesma forma para todas as pessoas.","worked=trabalhou;studied=estudou;watched=assistiu","Yesterday I ___|v for three hours.","studied/studyed/study",0,"We|p watched|v a movie|n on|r Saturday.|n","Nós assistimos a um filme no sábado.","She ___|v in a bank in 2020. (work)","worked"],
+["Passado irregular","Irregulares têm forma própria: go → went, eat → ate, see → saw, buy → bought, have → had. Decore 5 por dia.","went=foi;bought=comprou;saw=viu","Last year we ___|v to Rio.","went/goed/go",0,"I|p saw|v your|p brother|n yesterday.|d","Eu vi seu irmão ontem.","He ___|v a new phone last week. (buy)","bought"],
+["Did / didn't","Pergunta e negativa no passado usam did, e o verbo volta ao infinitivo: Did you go? I didn't go (nunca “didn't went”).","Did you…?=você… (passado)?;didn't=não (passado);last week=semana passada","I didn't ___|v the email.","see/saw/seen",0,"Did|v you|p finish|v your|p homework?|n","Você terminou sua lição de casa?","She ___|v come to class yesterday. (negativa)","didn't/did not"],
+["Passado contínuo","was / were + -ing: ação em andamento no passado. I was sleeping when you called (when + passado simples).","while=enquanto;when=quando;was sleeping=estava dormindo","I ___|v when the phone rang.","was sleeping/slept/am sleeping",0,"They|p were|v playing|v when it|p started|v raining.|v","Eles estavam jogando quando começou a chover.","What ___|v you doing at 9 p.m.?","were"],
+["Futuro: going to","Planos e evidências: am / is / are going to + verbo. I'm going to travel. Look at the clouds! It's going to rain.","going to=vai (plano);tomorrow=amanhã;next year=ano que vem","We ___|v travel next month.","are going to/going to/are go to",0,"She|p is|v going|v to study|v tonight.|d","Ela vai estudar hoje à noite.","I am ___|v to buy a car.","going"],
+["Futuro: will","Decisões na hora, promessas e previsões: will + verbo. I'll help you. Negativa: won't.","I'll=eu vou (decisão);won't=não vai;promise=prometer","Don't worry, I ___|v help you.","will/am/going",0,"I|p will|v call|v you|p later.|d","Eu vou te ligar mais tarde.","It ___|v rain tomorrow. It's sunny. (negativa)","won't/will not"],
+["Will x going to","going to = plano decidido antes. will = decisão no momento ou previsão de opinião (I think…).","I think=eu acho;probably=provavelmente;decide=decidir","The phone is ringing! I ___|v answer it.","will/going/am go",0,"I|p think|v Brazil|n will|v win.|v","Acho que o Brasil vai ganhar.","We bought tickets. We are ___|v to see the show.","going"],
+["Expressões de tempo","Passado: yesterday, last week, two days ago. Futuro: tomorrow, next week, in two days. “Ago” vem depois do tempo.","ago=atrás;last=passado(a);next=próximo(a)","I met her three years ___|d.","ago/before/last",0,"We|p moved|v here|d two|a years|n ago.|d","Nós nos mudamos para cá há dois anos.","See you ___|a week! (próxima)","next"],
+["Revisão 5","Passado (worked, went, did) e futuro (will, going to). Conte em voz alta o que fez ontem e o que vai fazer amanhã.","yesterday=ontem;tomorrow=amanhã;tonight=hoje à noite","Where ___|v you go last weekend?","did/do/were",0,"Tomorrow|d I|p am|v going|v to visit|v my|p grandmother.|n","Amanhã eu vou visitar minha avó.","She ___|v a great movie last night. (see)","saw"],
+["Comparativos","Curtos: + -er than (taller than). Longos: more + adjetivo + than (more expensive than). Irregulares: good → better, bad → worse.","bigger=maior;better=melhor;more expensive=mais caro","My car is ___|a than yours.","faster/more fast/fastest",0,"English|n is|v easier|a than you|p think.|v","O inglês é mais fácil do que você pensa.","This test is ___|a than the last one. (good)","better"],
+["Superlativos","the + -est (the tallest) ou the most + adjetivo longo (the most important). good → the best, bad → the worst.","the best=o melhor;the biggest=o maior;the most=o mais","She is ___|a student in the class.","the best/the better/best",0,"This|p is|v the most|d important|a lesson.|n","Esta é a lição mais importante.","Everest is the ___|a mountain in the world. (high)","highest"],
+["Present perfect","have / has + particípio: experiência ou resultado sem tempo definido. I have finished. She has visited London.","finished=terminado;been=estado / ido;seen=visto","She ___|v finished her work.","has/have/is",0,"I|p have|v lost|v my|p keys.|n","Eu perdi minhas chaves.","We have ___|v this movie before. (see)","seen"],
+["Ever / never / already / yet","Have you ever…? = você já…? never = nunca. already = já (afirmativa). yet = ainda (negativa e pergunta, no fim).","ever=alguma vez;already=já;yet=ainda","Have you ___|d been to Japan?","ever/never/yet",0,"I|p haven't|v finished|v yet.|d","Eu ainda não terminei.","She has ___|d eaten sushi. (nunca)","never"],
+["For / since","for = duração (for two years). since = ponto de início (since 2020). I have lived here for 5 years / since 2021.","for=há (duração);since=desde;How long…?=há quanto tempo…?","I have worked here ___|r 2019.","since/for/ago",0,"We|p have|v known|v each|p other|p for|r ten|a years.|n","Nós nos conhecemos há dez anos.","She has studied English ___|r six months.","for"],
+["Should","should = deveria (conselho). You should sleep more. Negativa: shouldn't. Sem to depois: should go.","should=deveria;shouldn't=não deveria;advice=conselho","You ___|v study every day.","should/should to/shoulds",0,"You|p shouldn't|v give|v up|r now.|d","Você não deveria desistir agora.","You look tired. You ___|v rest.","should"],
+["Must / have to","must = obrigação forte ou regra. have to = obrigação externa. don't have to = não precisa. mustn't = é proibido.","must=deve;have to=tem que;mustn't=não pode (proibido)","You ___|v smoke here. It's forbidden.","mustn't/don't have to/must",0,"I|p have|v to wake|v up|r early|d tomorrow.|d","Eu tenho que acordar cedo amanhã.","It's Sunday. You don't ___|v to work.","have"],
+["Pedidos educados","I'd like… (gostaria). Could you…? (poderia…?). Would you mind + -ing? Muito mais educado que “I want”.","I'd like=eu gostaria;Could you…?=você poderia…?;Would you mind…?=você se importaria…?","___|v you open the window, please?","Could/Do/Are",0,"I|p would|v like|v a glass|n of|r water.|n","Eu gostaria de um copo de água.","Would you mind ___|v the door? (close + -ing)","closing"],
+["Phrasal verbs básicos","Verbo + partícula muda o sentido: give up (desistir), look for (procurar), turn on (ligar), find out (descobrir).","give up=desistir;look for=procurar;find out=descobrir","I'm looking ___|r my glasses.","for/at/after",0,"Never|d give|v up|r on|r your|p dreams.|n","Nunca desista dos seus sonhos.","Please turn ___|r the lights. (ligar)","on"],
+["Revisão 6","Comparar, aconselhar e contar experiências: This is the best course I've ever done. You should practice.","experience=experiência;compare=comparar;practice=praticar","This is the ___|a book I have ever read.","best/better/good",0,"You|p should|v practice|v more|d often.|d","Você deveria praticar com mais frequência.","I have lived here ___|r 2015.","since"],
+["Cognatos","Palavras parecidas com o português e com o mesmo sentido: important, hospital, information, possible. Use-as para entender textos rápido.","important=importante;possible=possível;technology=tecnologia","This is a very ___|a decision. (importante)","important/importing/impotent",0,"Technology|n is|v important|a for|r education.|n","A tecnologia é importante para a educação.","Everything is ___|a. (possível)","possible"],
+["Falsos cognatos","Parecem, mas enganam: pretend = fingir, actually = na verdade, push = empurrar, library = biblioteca, parents = pais.","actually=na verdade;pretend=fingir;library=biblioteca","I borrowed a book from the ___|n.","library/bookstore/librarian",0,"Actually,|d my|p parents|n live|v in|r Natal.|n","Na verdade, meus pais moram em Natal.","He ___|v to be sick, but he is fine. (fingir)","pretends/pretended"],
+["Skimming e scanning","Skimming = ler rápido para pegar a ideia geral (título, primeira frase). Scanning = caçar uma informação específica (datas, números, nomes).","skim=ler por alto;scan=procurar um dado;main idea=ideia principal","To find a date in a text, you ___|v it.","scan/skim/sing",0,"Read|v the title|n first.|d","Leia o título primeiro.","The ___|a idea is in the first paragraph. (principal)","main"],
+["Dar opinião","I think… · In my opinion… · I believe… · From my point of view… Justifique sempre com because.","In my opinion=na minha opinião;I believe=eu acredito;because=porque","In my ___|n, English is essential.","opinion/opinions/opine",0,"I|p think|v reading|v is|v important|a because it|p helps.|v","Eu acho que ler é importante porque ajuda.","I ___|v that practice makes perfect. (acredito)","believe"],
+["Concordar e discordar","Concordar: I agree · Exactly · That's true. Discordar: I don't agree · I see your point, but… “I am agree” não existe.","I agree=eu concordo;I disagree=eu discordo;Exactly=exatamente","I ___|v with you.","agree/am agree/agreeing",0,"I|p see|v your|p point,|n but I|p disagree.|v","Eu entendo seu ponto, mas discordo.","I don't ___|v with that idea.","agree"],
+["Conectivos","and (e), but (mas), so (então), because (porque), however (porém), although (embora). Conectivos mostram a lógica do texto.","however=porém;although=embora;therefore=portanto","It was raining. ___|x, we went out.","However/Because/Although",0,"Although it|p was|v late,|a she|p kept|v studying.|v","Embora fosse tarde, ela continuou estudando.","I was tired, ___|x I went to bed. (então)","so"],
+["1º condicional","Possibilidade real: If + presente, will + verbo. If you study, you will pass.","if=se;unless=a menos que;pass=passar","If it rains, we ___|v at home.","will stay/stay/stayed",0,"If you|p practice,|v you|p will|v improve.|v","Se você praticar, vai melhorar.","If she ___|v hard, she will pass. (study)","studies"],
+["2º condicional","Hipótese: If + passado, would + verbo. If I had money, I would travel. Com to be use were: If I were you…","would=-ria (verbo);If I were you=se eu fosse você;rich=rico","If I ___|v rich, I would buy a house.","were/am/will be",0,"If I|p had|v time,|n I|p would|v learn|v Japanese.|n","Se eu tivesse tempo, aprenderia japonês.","If I were you, I ___|v study more.","would"],
+["Pronomes relativos","who = pessoas. which = coisas. that = ambos. where = lugares. whose = cujo.","who=que (pessoa);which=que (coisa);whose=cujo","The woman ___|p called you is my boss.","who/which/where",0,"This|p is|v the book|n which|p changed|v my|p life.|n","Este é o livro que mudou minha vida.","That is the city ___|d I was born.","where"],
+["Revisão 7","Leitura estratégica: cognatos + conectivos + condicionais. Leia, ache os verbos (vermelho) e depois a ideia principal.","text=texto;paragraph=parágrafo;meaning=significado","If I ___|v you, I would accept the job.","were/was being/am",0,"However, the results|n were|v positive.|a","Porém, os resultados foram positivos.","The man ___|p car was stolen called the police. (cujo)","whose"],
+["E-mail formal","Abertura: Dear Mr. Silva, / Dear Sir or Madam,. Fecho: Best regards, / Sincerely,. Evite gírias e contrações.","Dear=prezado;Best regards=atenciosamente;attached=em anexo","Please find the report ___|a.","attached/attach/attaching",0,"I|p am|v writing|v to apply|v for|r the position.|n","Escrevo para me candidatar à vaga.","Best ___|n, Ana Souza","regards"],
+["Entrevista de emprego","Tell me about yourself. What are your strengths? Responda com fatos: I have experience in… I'm good at…","strengths=pontos fortes;skills=habilidades;experience=experiência","I'm good ___|r solving problems.","at/in/on",0,"I|p have|v three|a years|n of|r experience.|n","Eu tenho três anos de experiência.","Tell me about ___|p. (você mesmo)","yourself"],
+["Voz passiva: presente","be + particípio. O foco é a ação, não quem fez: English is spoken here. Cars are made in this factory.","is made=é feito;is spoken=é falado;by=por","Portuguese ___|v in Brazil.","is spoken/speaks/is speaking",0,"These|p phones|n are|v made|v in|r China.|n","Estes celulares são feitos na China.","The office ___|v cleaned every day.","is"],
+["Voz passiva: passado","was / were + particípio. The bridge was built in 1990. The emails were sent yesterday.","was built=foi construído;were sent=foram enviados;founded=fundado","The company ___|v in 2010.","was founded/founded/is found",0,"The report|n was|v written|v by|r Maria.|n","O relatório foi escrito pela Maria.","The letters ___|v delivered this morning.","were"],
+["Discurso indireto","O tempo recua: “I am tired” → She said she was tired. “I will call” → He said he would call.","said=disse;told=contou / disse a;asked=perguntou","He said he ___|v busy.","was/is/be",0,"She|p told|v me|p she|p would|v come.|v","Ela me disse que viria.","“I like pizza.” → He said he ___|v pizza.","liked"],
+["Gerúndio x infinitivo","Depois de enjoy, avoid, finish, mind → -ing. Depois de want, need, decide, plan, hope → to + verbo.","avoid=evitar;decide=decidir;hope=esperar","I want ___|v English fluently.","to speak/speaking/speak",0,"She|p avoids|v eating|v sugar.|n","Ela evita comer açúcar.","We decided ___|v a new car. (to + buy)","to buy"],
+["Too / enough","too + adjetivo = demais (too expensive). adjetivo + enough = suficiente (old enough). enough + substantivo (enough time).","too=demais;enough=suficiente;expensive=caro","This coffee is ___|d hot to drink.","too/enough/very much",0,"He|p is|v not|d old|a enough|d to drive.|v","Ele não tem idade suficiente para dirigir.","I don't have ___|a time. (suficiente)","enough"],
+["Past perfect","had + particípio: ação anterior a outra no passado. When I arrived, the class had started.","had started=tinha começado;before=antes;already=já","When we got there, the movie ___|v.","had started/has started/starts",0,"She|p had|v left|v before|r I|p called.|v","Ela tinha saído antes de eu ligar.","I ___|v never seen snow before that trip.","had"],
+["Used to","Hábito passado que não existe mais: I used to play soccer. Negativa: didn't use to. Diferente de be used to (estar acostumado).","used to=costumava;didn't use to=não costumava;be used to=estar acostumado","When I was a child, I ___|v play outside.","used to/use to/am used to",0,"We|p used|v to live|v in|r Fortaleza.|n","Nós morávamos em Fortaleza.","She didn't ___|v to like coffee.","use"],
+["Revisão 8","Comunicação profissional: voz passiva em relatórios, discurso indireto em reuniões, e-mail formal sem contrações.","meeting=reunião;deadline=prazo;report=relatório","The meeting ___|v cancelled yesterday.","was/is/were",0,"The deadline|n was|v moved|v to|r Friday.|n","O prazo foi adiado para sexta.","He said he ___|v send the report. (will no indireto)","would"],
+["Vocabulário tech","software, hardware, device (dispositivo), update (atualização), feature (recurso), user (usuário), settings (configurações).","device=dispositivo;feature=recurso;settings=configurações","Restart your ___|n to install the update.","device/devise/divice",0,"The new|a update|n adds|v three|a features.|n","A nova atualização adiciona três recursos.","Open the ___|n and change the language. (configurações)","settings"],
+["Ler documentação","Documentação usa imperativo e presente simples: Install the package. This function returns a string.","returns=retorna;required=obrigatório;default=padrão","This function ___|v a number.","returns/return/returning",0,"This|p parameter|n is|v required.|a","Este parâmetro é obrigatório.","The ___|a value is zero. (padrão)","default"],
+["Verbos de código","run (executar), build (compilar), deploy (publicar), debug (depurar), fix (corrigir), commit, push, merge.","run=executar;fix=corrigir;deploy=publicar","I need to ___|v this bug before the deploy.","fix/fixes/fixing",0,"Run|v the tests|n before|r you|p push.|v","Rode os testes antes de dar push.","We ___|v the app to production yesterday. (deploy)","deployed"],
+["Mensagens de erro","File not found = arquivo não encontrado. Access denied = acesso negado. Invalid input = entrada inválida. Unexpected = inesperado.","not found=não encontrado;denied=negado;invalid=inválido","Error: file not ___|v.","found/find/finding",0,"Access|n denied:|v invalid|a password.|n","Acesso negado: senha inválida.","Unexpected ___|n at line 12. (erro)","error"],
+["Instruções técnicas","Sequência com imperativo + conectivos: First, clone the repo. Then, install the dependencies. Finally, run the server.","first=primeiro;then=depois;finally=por fim","Then, ___|v the server.","run/runs/running",0,"First,|d install|v the dependencies.|n","Primeiro, instale as dependências.","___|d, run the server. (por fim)","finally"],
+["Status e updates","Present perfect para resultados: The bug has been fixed. Contínuo para andamento: I'm working on it.","has been fixed=foi corrigido;working on=trabalhando em;down=fora do ar","The issue ___|v been fixed.","has/have/is",0,"I|p am|v working|v on|r the login|n page.|n","Estou trabalhando na página de login.","The new version has ___|v released.","been"],
+["Condições em código","if (se), else (senão), while (enquanto), unless (a menos que), until (até que). If the user is logged in, show the dashboard.","else=senão;until=até que;unless=a menos que","___|x the user is logged in, show the menu.","If/Else/Until",0,"Wait|v until the download|n finishes.|v","Espere até o download terminar.","The loop runs ___|x the value is true. (enquanto)","while"],
+["Could / might / may","Possibilidade: may / might = talvez (It might crash). could = poderia. May I…? = pedido formal.","might=pode ser que;may=talvez / pode;could=poderia","Save your work. The app ___|v crash.","might/musts/can to",0,"This|p change|n could|v break|v the build.|n","Essa mudança pode quebrar o build.","___|v I ask a question? (formal)","may"],
+["Abreviações","e.g. = por exemplo · i.e. = isto é · ASAP = o quanto antes · FYI = para sua informação · PR = pull request.","ASAP=o quanto antes;FYI=para sua informação;e.g.=por exemplo","Please reply ___|d. (o quanto antes)","ASAP/FYI/etc.",0,"FYI, the server|n is|v down.|d","Para sua informação, o servidor está fora do ar.","Use short names, ___|x userId. (por exemplo)","e.g."],
+["Revisão 9","Leia como dev: imperativo nas instruções, presente nas docs, present perfect nos updates.","pull request=pedido de merge;review=revisar;release=lançamento","The tests ___|v passed. Let's merge.","have/has/is",0,"Please|d review|v my|p pull_request|n today.|d","Por favor, revise meu pull request hoje.","If the build fails, ___|v the logs. (verificar)","check"],
+["3º condicional","Passado que não aconteceu: If + had + particípio, would have + particípio. If I had studied, I would have passed.","would have=teria;had studied=tivesse estudado;regret=arrependimento","If you had called, I ___|v.","would have come/will come/would come",0,"If she|p had|v left|v earlier,|d she|p would|v have|v arrived.|v","Se ela tivesse saído mais cedo, teria chegado.","If I had known, I would ___|v helped.","have"],
+["I wish","Desejo sobre o presente: I wish + passado (I wish I had more time). Sobre o passado: I wish + had + particípio.","I wish=quem dera;If only=se ao menos;regret=lamentar","I wish I ___|v taller.","were/am/will be",0,"I|p wish|v I|p spoke|v English|n fluently.|d","Queria falar inglês fluentemente.","I wish I ___|v studied harder last year.","had"],
+["Modais no passado","should have = deveria ter. could have = poderia ter. must have = deve ter (dedução). You should have told me.","should have=deveria ter;could have=poderia ter;must have=deve ter","You ___|v told me earlier!","should have/should/should had",0,"She|p must|v have|v forgotten|v the meeting.|n","Ela deve ter esquecido a reunião.","We could have ___|v the game. (win)","won"],
+["Question tags","Afirmativa → tag negativa: You're tired, aren't you? Negativa → tag positiva: She doesn't smoke, does she?","aren't you?=não é?;does she?=né? (ela);right?=certo?","You are Brazilian, ___|v you?","aren't/are/don't",0,"She|p doesn't|v eat|v meat,|n does|v she?|p","Ela não come carne, né?","They went to the party, ___|v they?","didn't"],
+["Conectivos avançados","despite / in spite of + substantivo ou -ing. whereas (enquanto que), moreover (além disso), nevertheless (no entanto).","despite=apesar de;moreover=além disso;whereas=enquanto que","___|r the rain, we played.","Despite/Although/However",0,"Despite|r being|v tired,|a he|p finished|v the race.|n","Apesar de cansado, ele terminou a corrida.","The plan is cheap. ___|d, it is fast. (além disso)","moreover"],
+["Prefixos e sufixos","un- / in- / dis- = negação (unhappy, disagree). -ful = cheio de (useful). -less = sem (useless). -ly = advérbio (quickly). Chave da leitura instrumental.","unhappy=infeliz;useless=inútil;quickly=rapidamente","This tool is ___|a. It doesn't work.","useless/useful/usefulness",0,"She|p answered|v quickly|d and correctly.|d","Ela respondeu rápida e corretamente.","I ___|v with you. (dis + agree)","disagree"],
+["Interpretação estilo ENEM","1) Leia as perguntas antes do texto. 2) Identifique o gênero (anúncio, tirinha, notícia). 3) Use cognatos e conectivos. 4) A resposta está no texto, não na sua opinião.","genre=gênero textual;headline=manchete;purpose=objetivo","The ___|n of an ad is to sell a product.","purpose/porpoise/propose",0,"The headline|n shows|v the main|a idea.|n","A manchete mostra a ideia principal.","A short text with drawings is a comic ___|n. (tirinha)","strip"],
+["Referência pronominal","Questão clássica de concurso: “the word IT refers to…”. Volte no texto e ache o substantivo anterior que concorda em número: it / its = singular; they / them / their = plural.","refers to=refere-se a;its=dele / dela (coisa);their=deles","The company lost money because ___|p prices were high.","its/their/it's",0,"The students|n said|v they|p were|v ready.|a","Os alunos disseram que estavam prontos.","Brazil is big. ___|p capital is Brasília.","its"],
+["Expressões idiomáticas","Sentido figurado: break the ice (quebrar o gelo), piece of cake (moleza), hit the books (cair nos livros), under the weather (indisposto).","piece of cake=moleza;break the ice=quebrar o gelo;hit the books=cair nos livros","The test was a piece of ___|n. Very easy!","cake/pie/bread",0,"Tonight|d I|p have|v to hit|v the books.|n","Hoje à noite tenho que cair nos livros.","Let's play a game to break the ___|n.","ice"],
+["Prova final","Você saiu do zero. Daqui pra frente: 1 texto em inglês por dia, 10 palavras novas por semana, falar em voz alta sempre.","fluent=fluente;discipline=disciplina;keep going=continue","If I hadn't practiced, I ___|v improved.","wouldn't have/won't have/didn't",0,"Discipline|n is|v stronger|a than motivation.|n","Disciplina é mais forte que motivação.","I have studied English ___|r 60 days.","for"]
+];
+const TN={v:"verbo",p:"pronome",n:"substantivo",a:"adjetivo",d:"advérbio",r:"preposição"};
+const AP=new Set("i you he she it we they me him her us them my your his its our their this that these those mine yours yourself myself".split(" "));
+const AV=new Set("am is are was were be been do does did don't doesn't didn't will won't would can can't cannot could should shouldn't must mustn't have has had haven't hasn't isn't aren't wasn't weren't i'm you're it's he's she's we're they're i'll i'd".split(" "));
+const AR=new Set("in on at for from with under between of about after before by into near".split(" "));
+const OK=["Isso. Disciplina vence talento.","Correto. Próxima, sem enrolar.","Boa. Constância é o segredo.","Certo. É assim que se constrói fluência.","Acertou. Não comemore muito: continue."];
+const NO=["Errou. Releia a regra, sem desculpa.","Foco! Você sabe mais que isso.","Erro é treino. Olhe a correção colorida e refaça.","Atenção aos verbos em vermelho. De novo.","Não chute. Pense antes de responder."];
+const NO3="Três erros seguidos. Pare, leia a regra em voz alta e só depois tente de novo.";
+const FIN=["Aula concluída. Hoje ainda cabe mais uma.","Mais uma na conta. Quem para agora, esquece amanhã.","Fechou. Disciplina é repetir isso amanhã."];
+
+const $=s=>document.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],rnd=a=>a[Math.random()*a.length|0];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pad=(n,l=2)=>String(n).padStart(l,"0");
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- estado ---------- */
+let S={done:[],streak:0,last:"",td:"",tn:0,hit:0,miss:0,foc:0,dist:0};
+try{const o=JSON.parse(localStorage.getItem("w_en")||"{}");S=Object.assign(S,o);if(!Array.isArray(S.done))S.done=[]}catch(e){}
+const save=()=>{try{localStorage.setItem("w_en",JSON.stringify(S))}catch(e){}};
+const ld=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const now=new Date(),TODAY=ld(now),YEST=ld(new Date(now.getFullYear(),now.getMonth(),now.getDate()-1));
+const D0=new Date(2026,11,3),todayMid=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const planDay=Math.min(60,Math.max(1,Math.round((todayMid-D0)/864e5)+1));
+const expected=Math.min(100,Math.ceil(planDay*100/60));
+const isOpen=i=>i===1||S.done.includes(i-1)||S.done.includes(i);
+const nextL=()=>{for(let i=1;i<=100;i++)if(!S.done.includes(i))return i;return 100};
+const todayN=()=>S.td===TODAY?S.tn:0;
+const streakNow=()=>(S.last===TODAY||S.last===YEST)?S.streak:0;
+const daysAway=()=>S.last?Math.round((todayMid-new Date(S.last+"T00:00:00"))/864e5):0;
+
+/* ---------- tokens e cores ---------- */
+function auto(w){const k=w.toLowerCase().replace(/[^a-z']/g,"");return AV.has(k)?"v":AP.has(k)?"p":AR.has(k)?"r":""}
+function toks(s){return s.split(" ").filter(Boolean).map(x=>{const i=x.lastIndexOf("|");let w=x,t,hit=false;
+  if(i>0){w=x.slice(0,i);t=x.slice(i+1);if(t.endsWith("!")){hit=true;t=t.slice(0,-1)}}else t=auto(x);
+  return{w:w.replace(/_/g," "),t:TN[t]?t:"",hit}})}
+function paint(s){return toks(s).map((o,k)=>`<span class="w${o.t?" t-"+o.t:""}${o.hit?" hit":""}"${o.t?` data-t="${TN[o.t]}"`:""} style="--i:${k}">${esc(o.w)}</span>`).join(" ")}
+const BL=/___(?:\|(\w))?(\S*)/;
+function fill(s,ans){return s.replace(BL,(m,t,tr)=>{const ws=ans.split(" ");return ws.map((w,k)=>w+(k===ws.length-1?tr:"")+"|"+(t||"x")+"!").join(" ")})}
+function plainQ(s){return esc(s.replace(BL,"§$2").replace(/\|\w!?/g,"").replace(/_/g," ")).replace("§",'<span class="blank">&nbsp;</span>')}
+const plain=s=>toks(s).map(o=>o.w).join(" ");
+const norm=s=>s.toLowerCase().replace(/[’`´]/g,"'").replace(/\s+/g," ").trim().replace(/[.!?,;:]+$/,"");
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.92;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function bump(el,cls){el.classList.remove("shake","pulse");void el.offsetWidth;el.classList.add(cls)}
+
+/* ---------- confete P&B ---------- */
+function conf(x,y){if(RM)return;const fg=getComputedStyle(document.documentElement).getPropertyValue("--fg");
+  for(let i=0;i<46;i++){const c=document.createElement("i");c.className="cf";c.style.left=(x??innerWidth/2)+"px";c.style.top=(y??innerHeight*.4)+"px";
+  c.style.background=i%3?fg:"transparent";c.style.border="2px solid "+fg;if(i%4==0)c.style.borderRadius="50%";document.body.append(c);
+  const a=Math.random()*Math.PI*2,v=150+Math.random()*320;
+  c.animate([{transform:"translate(0,0) rotate(0)",opacity:1},{transform:`translate(${Math.cos(a)*v}px,${Math.sin(a)*v+260}px) rotate(${Math.random()*900}deg)`,opacity:0}],{duration:1100+Math.random()*700,easing:"cubic-bezier(.1,.7,.3,1)"}).onfinish=()=>c.remove()}}
+
+/* ---------- mapa ---------- */
+const mods=$("#mods");
+MODS.forEach((m,mi)=>{const d=document.createElement("div");d.className="mod";
+  d.innerHTML=`<div class="mh"><span class="mn">Módulo ${pad(mi+1)}</span><b>${m}</b><span class="mc" id="mc${mi}">0/10</span><span class="hov" id="hv${mi}">Aulas ${mi*10+1}–${mi*10+10}</span></div><div class="tiles"></div>`;
+  const t=d.querySelector(".tiles");
+  for(let k=1;k<=10;k++){const i=mi*10+k,b=document.createElement("button");b.className="tile";b.textContent=i;b.dataset.i=i;b.style.setProperty("--i",i);
+    b.setAttribute("aria-label",`Aula ${i}: ${L[i-1][0]}`);
+    b.onmouseenter=b.onfocus=()=>$("#hv"+mi).textContent=`Aula ${pad(i,3)} · ${L[i-1][0]}${isOpen(i)?"":" · bloqueada"}`;
+    b.onclick=e=>{if(!isOpen(i)){b.classList.remove("shk");void b.offsetWidth;b.classList.add("shk");coach(`Aula ${i} bloqueada. Termine a aula ${nextL()} primeiro. Pular etapa não é atalho.`);return}openLesson(i,e)};
+    t.append(b)}
+  mods.append(d)});
+
+/* ---------- painel ---------- */
+function countTo(el,v,suf=""){const from=parseInt(el.textContent)||0;if(RM||from===v){el.textContent=v+suf;return}
+  const t0=performance.now(),dur=900;(function f(t){const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=Math.round(from+(v-from)*e)+suf;if(p<1)requestAnimationFrame(f)})(t0)}
+function coach(m){const c=$("#coach");c.textContent=m;bump(c.parentElement.parentElement,"pulse")}
+function coachMsg(){const n=S.done.length,tn=todayN(),away=daysAway();
+  if(n>=100)return"100 de 100. Você provou que disciplina funciona. Agora mantenha: um texto em inglês por dia.";
+  if(n===0)return"Dia "+planDay+". Ninguém fica fluente só pensando nisso. Abra a aula 1 agora.";
+  if(away>1)return`Você sumiu há ${away} dias. A sequência quebrou. Sem drama e sem desculpa: volte hoje e faça 2 aulas.`;
+  if(n<expected)return`O plano pede ${expected} aulas até hoje. Você fez ${n}. Faltam ${expected-n}. Corre atrás.`;
+  if(tn>=2)return"Meta de hoje cumprida. Faça a revisão relâmpago e descanse. Amanhã tem mais.";
+  if(n>expected)return`Você está ${n-expected} aula(s) à frente do plano. Ótimo. Não relaxe.`;
+  return`Meta de hoje: 2 aulas. Você fez ${tn}. Próxima: aula ${nextL()}.`}
+function ui(){const n=S.done.length,tn=todayN();
+  countTo($("#s1"),n);countTo($("#s2"),streakNow());$("#s3").textContent=planDay;countTo($("#s4"),expected);
+  const tot=S.hit+S.miss;$("#s5").textContent=tot?Math.round(S.hit/tot*100)+"%":"–";countTo($("#s6"),S.foc);
+  $("#rg").style.strokeDashoffset=326.7*(1-n/100);countTo($("#pct"),n,"%");
+  const nx=nextL();$("#nxt").textContent=n>=100?"Trilha completa.":`Próxima: aula ${nx} · ${L[nx-1][0]}`;
+  $$("#goal i").forEach((g,k)=>g.classList.toggle("on",k<tn));$("#gtx").textContent=`Meta de hoje: ${Math.min(tn,2)}/2 aulas${tn>2?` (+${tn-2} extra)`:""}`;
+  $("#go").textContent=n===0?"Começar aula 1 →":n>=100?"Refazer a prova final →":`Continuar aula ${nx} →`;
+  $$(".tile").forEach(b=>{const i=+b.dataset.i;b.classList.toggle("done",S.done.includes(i));b.classList.toggle("lock",!isOpen(i));b.classList.toggle("next",i===nx&&!S.done.includes(i))});
+  MODS.forEach((m,mi)=>{let c=0;for(let k=1;k<=10;k++)if(S.done.includes(mi*10+k))c++;$("#mc"+mi).textContent=c+"/10"});
+  $("#coach").textContent=coachMsg()}
+$("#go").onclick=e=>openLesson(nextL(),e);
+
+/* ---------- overlay ---------- */
+const ov=$("#ov");let lastFocus=null;
+function openOv(html,e){lastFocus=document.activeElement;const x=e&&e.clientX?e.clientX:innerWidth/2,y=e&&e.clientY?e.clientY:innerHeight/2;
+  ov.style.setProperty("--x",x+"px");ov.style.setProperty("--y",y+"px");ov.innerHTML=html;ov.hidden=false;ov.scrollTop=0;document.body.style.overflow="hidden";
+  void ov.offsetWidth;ov.classList.add("on");setTimeout(()=>{const f=ov.querySelector(".x");f&&f.focus({preventScroll:true})},60)}
+function closeOv(){ov.classList.remove("on");document.body.style.overflow="";speechSynthesis&&speechSynthesis.cancel();
+  setTimeout(()=>{if(!ov.classList.contains("on")){ov.hidden=true;ov.innerHTML=""}},RM?0:760);lastFocus&&lastFocus.focus&&lastFocus.focus({preventScroll:true});ui();typeof shelf==="function"&&shelf()}
+addEventListener("keydown",e=>{if(ov.hidden)return;if(e.key==="Escape")closeOv();
+  if(/^[1-3]$/.test(e.key)&&document.activeElement.tagName!=="INPUT"){const a=ov.querySelector(".act:not(.ok) .opt:not(:disabled)");if(a){const b=a.parentElement.querySelectorAll(".opt")[e.key-1];b&&!b.disabled&&b.click()}}});
+function bar(label,pips){return`<div class="ovbar"><div class="wrap"><button class="btn ghost sm x" data-close>← Fechar</button><span class="kick" style="margin:0">${label}</span><div class="pips">${"<i></i>".repeat(pips)}</div></div></div>`}
+ov.addEventListener("click",e=>{if(e.target.closest("[data-close]"))closeOv()});
+
+/* ---------- scramble de título ---------- */
+function scramble(el){if(RM)return;const fin=el.textContent,ch="ABCDEFGHIJKLMNOPQRSTUVWXYZ#■";let f=0;
+  const iv=setInterval(()=>{el.textContent=fin.split("").map((c,k)=>c===" "||k<f?c:ch[Math.random()*ch.length|0]).join("");f+=Math.max(1,fin.length/18);if(f>=fin.length){clearInterval(iv);el.textContent=fin}},35)}
+
+/* ---------- aula ---------- */
+function openLesson(i,e){const d=L[i-1],[ti,ru,ca,mq,op,ix,bu,pt,ty,an]=d,mi=Math.ceil(i/10);
+  const cards=ca.split(";").map(c=>{const[a,b]=c.split("=");return`<button class="card" data-e="${esc(a)}" aria-label="${esc(a)}"><div><span>${esc(a)}</span><span>${esc(b)}</span></div></button>`}).join("");
+  const opts=op.split("/").map((o,k)=>[o,k]).sort(()=>Math.random()-.5).map(([o,k],p)=>`<button class="opt" data-k="${k}"><kbd>${p+1}</kbd>${esc(o)}</button>`).join("");
+  const words=toks(bu).map(o=>o.w);let sh=[...words.keys()];do{sh.sort(()=>Math.random()-.5)}while(words.length>2&&sh.every((v,k)=>v===k));
+  const html=bar(`Aula ${pad(i,3)} · Módulo ${pad(mi)}`,3)+`<div class="ovbody wrap">
+  <span class="kick">${MODS[mi-1]}</span><h3 id="lt">${esc(ti)}</h3>
+  <div class="rule">${esc(ru)}</div>
+  <div class="cards">${cards}</div><p class="hint">Toque para virar o cartão e ouvir a pronúncia.</p>${alsoHTML(i)}
+  <div class="act" id="a0"><header><b>Atividade 1/3 · Escolha</b><span>teclas 1, 2, 3</span></header><div class="q">${plainQ(mq)}</div><div class="opts">${opts}</div><p class="msg"></p><div class="fixw"></div></div>
+  <div class="act" id="a1"><header><b>Atividade 2/3 · Monte a frase</b><span>toque nas palavras na ordem</span></header><p class="q" style="font-size:1.15rem">“${esc(pt)}”</p>
+    <div class="line" aria-label="Sua frase"></div><div class="bank">${sh.map(k=>`<button class="tok" data-w="${k}">${esc(words[k])}</button>`).join("")}</div>
+    <div class="row" style="margin-top:10px"><button class="btn sm chk">Corrigir</button><button class="btn ghost sm clr">Limpar</button></div><p class="msg"></p><div class="fixw"></div></div>
+  <div class="act" id="a2"><header><b>Atividade 3/3 · Digite</b><span>Enter corrige</span></header><div class="q">${plainQ(ty)}</div>
+    <form class="inp"><input id="ti${i}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Digite a palavra que falta" aria-label="Resposta"><button class="btn sm">Corrigir</button></form><p class="msg"></p><div class="fixw"></div></div>
+  <div class="done-banner" id="db"><h4>Aula ${i} concluída.</h4><p id="dbm"></p>${i<100?`<button class="btn" id="nx">Próxima: aula ${i+1} · ${esc(L[i][0])} →</button>`:`<button class="btn" data-close>Voltar ao painel</button>`}</div>
+  </div>`;
+  openOv(html,e);scramble($("#lt"));
+  const st=[false,false,false],er=[0,0,0];
+  $$(".card",ov).forEach(c=>c.onclick=()=>{c.classList.toggle("f");if(c.classList.contains("f"))say(c.dataset.e)});
+  function result(k,ok,correct,extra){const a=$("#a"+k),m=a.querySelector(".msg"),f=a.querySelector(".fixw");
+    if(ok){S.hit++;er[k]=0;m.textContent=rnd(OK);st[k]=true;a.classList.add("ok");$$(".pips i",ov)[k].classList.add("ok");bump(a,"pulse");say(plain(correct))}
+    else{S.miss++;er[k]++;m.textContent=er[k]>=3?NO3:rnd(NO);bump(a,"shake")}
+    f.innerHTML=`<div class="fix" title="Toque para ouvir">${paint(correct)}<small>${ok?"Correção":"Forma correta"} · passe o mouse nas palavras coloridas${extra?" · "+esc(extra):""}</small></div>`;
+    f.firstChild.onclick=()=>say(plain(correct));save();
+    if(st.every(Boolean)&&!$("#db").classList.contains("on"))finish()}
+  function finish(){const first=!S.done.includes(i);if(first){S.done.push(i);if(S.td!==TODAY){S.td=TODAY;S.tn=0}S.tn++;
+      if(S.last!==TODAY){S.streak=S.last===YEST?S.streak+1:1;S.last=TODAY}save()}
+    const tn=todayN();$("#dbm").textContent=first?(tn===1?"1 de 2 hoje. "+rnd(FIN):tn===2?"Meta de 2 aulas cumprida hoje. Faça a revisão relâmpago antes de dormir.":"Aula extra hoje. Isso é ir além do plano."):"Revisão feita. Repetir também é treino.";
+    $("#db").classList.add("on");conf();setTimeout(()=>$("#db").scrollIntoView({behavior:RM?"auto":"smooth",block:"center"}),300);
+    const n=$("#nx");n&&(n.onclick=ev=>{closeOv();setTimeout(()=>openLesson(i+1,ev),RM?0:800)})}
+  /* 1: escolha */
+  $$("#a0 .opt",ov).forEach(b=>b.onclick=()=>{if(st[0])return;const k=+b.dataset.k,ok=k===ix,os=op.split("/");
+    if(ok){$$("#a0 .opt",ov).forEach(x=>x.disabled=true);b.classList.add("right")}else{b.classList.add("wrong");b.disabled=true}
+    result(0,ok,fill(mq,os[ix]),ok?"":"você marcou “"+os[k]+"”")});
+  /* 2: montar */
+  const line=$("#a1 .line",ov),bank=$("#a1 .bank",ov);
+  ov.querySelector("#a1").addEventListener("click",ev=>{const t=ev.target.closest(".tok");if(!t||st[1])return;(t.parentElement===bank?line:bank).append(t);t.style.animation="none";void t.offsetWidth;t.style.animation=""});
+  $("#a1 .clr",ov).onclick=()=>{if(!st[1])$$(".tok",line).forEach(t=>bank.append(t))};
+  $("#a1 .chk",ov).onclick=()=>{if(st[1])return;const got=$$(".tok",line).map(t=>words[t.dataset.w]);
+    if(!got.length){$("#a1 .msg",ov).textContent="Monte a frase antes de pedir correção. Nada de clicar no escuro.";bump($("#a1",ov),"shake");return}
+    const ok=norm(got.join(" "))===norm(words.join(" "));result(1,ok,bu,ok?"":"você montou “"+got.join(" ")+"”");if(ok)$$(".tok",bank).forEach(t=>t.remove())};
+  /* 3: digitar */
+  $("#a2 form",ov).onsubmit=ev=>{ev.preventDefault();if(st[2])return;const inp=$("#a2 input",ov),v=norm(inp.value);
+    if(!v){$("#a2 .msg",ov).textContent="Campo vazio não é resposta. Escreva.";bump($("#a2",ov),"shake");return}
+    const alts=an.split("/"),ok=alts.some(a=>norm(a)===v);const show=alts[0];
+    const cap=/^___/.test(ty)?show.charAt(0).toUpperCase()+show.slice(1):show;
+    result(2,ok,fill(ty,cap),ok?"":"você digitou “"+inp.value.trim()+"”");if(ok)inp.disabled=true;else inp.select()};
+}
+
+/* ---------- revisão relâmpago ---------- */
+$("#rvb").onclick=e=>{const pool=S.done.length?[...S.done]:Array.from({length:Math.min(nextL(),100)},(_,k)=>k+1);
+  const pick=[];const p=[...pool].sort(()=>Math.random()-.5);while(pick.length<5)pick.push(p[pick.length%p.length]);
+  let q=0,sc=0;openOv(bar("Revisão relâmpago",5)+`<div class="ovbody wrap"><span class="kick">${S.done.length?"Das aulas que você concluiu":"Você ainda não concluiu aulas. Revisão do que vem pela frente"}</span><h3 id="lt">5 perguntas. Sem consulta.</h3><div id="rq"></div></div>`,e);scramble($("#lt"));
+  function show(){const i=pick[q],d=L[i-1],os=d[4].split("/");const box=$("#rq");
+    box.innerHTML=`<div class="act"><header><b>Pergunta ${q+1}/5</b><span>aula ${i} · ${esc(d[0])}</span></header><div class="q">${plainQ(d[3])}</div><div class="opts">${os.map((o,k)=>[o,k]).sort(()=>Math.random()-.5).map(([o,k],p)=>`<button class="opt" data-k="${k}"><kbd>${p+1}</kbd>${esc(o)}</button>`).join("")}</div><p class="msg"></p><div class="fixw"></div></div>`;
+    $$("#rq .opt").forEach(b=>b.onclick=()=>{const ok=+b.dataset.k===d[5],a=$("#rq .act");$$("#rq .opt").forEach(x=>x.disabled=true);b.classList.add(ok?"right":"wrong");
+      if(ok){sc++;S.hit++}else S.miss++;save();const pi=$$(".pips i",ov)[q];ok&&pi.classList.add("ok");
+      a.querySelector(".msg").textContent=ok?rnd(OK):rnd(NO);bump(a,ok?"pulse":"shake");a.classList.toggle("ok",ok);
+      a.querySelector(".fixw").innerHTML=`<div class="fix">${paint(fill(d[3],os[d[5]]))}<small>${ok?"Correção":"Forma correta"}</small></div>`;say(plain(fill(d[3],os[d[5]])));
+      const nb=document.createElement("button");nb.className="btn";nb.style.marginTop="14px";nb.textContent=q<4?"Próxima pergunta →":"Ver resultado";a.append(nb);nb.focus({preventScroll:true});
+      nb.onclick=()=>{q++;q<5?show():end()}})}
+  function end(){const m=sc===5?"5 de 5. Perfeito. Amanhã, de novo.":sc>=3?`${sc} de 5. Bom, mas não é o bastante. Reveja as aulas que errou.`:`${sc} de 5. Inaceitável para quem quer chegar ao 100. Volte às regras hoje.`;
+    $("#rq").innerHTML=`<div class="done-banner on"><h4>${sc}/5</h4><p>${m}</p><div class="row"><button class="btn" id="again">Outra rodada</button><button class="btn" data-close>Fechar</button></div></div>`;
+    if(sc>=4)conf();$("#again").onclick=ev=>{closeOv();setTimeout(()=>$("#rvb").onclick(ev),RM?0:800)}}
+  show()};
+
+/* ---------- modo foco ---------- */
+let tm=1500,iv=null;const TT=1500;
+function tdraw(){$("#timer").textContent=pad(tm/60|0)+":"+pad(tm%60);$("#tr").style.strokeDashoffset=628.3*(1-tm/TT)}
+$("#tb").onclick=()=>{if(iv){clearInterval(iv);iv=null;$("#tb").textContent="Retomar foco";$("#fm").textContent="Pausado. Pausa longa vira desistência.";return}
+  $("#tb").textContent="Pausar";$("#fm").textContent="Foco ligado. Não saia desta aba.";
+  iv=setInterval(()=>{tm--;tdraw();if(tm<=0){clearInterval(iv);iv=null;tm=TT;tdraw();S.foc++;save();ui();$("#tb").textContent="Iniciar foco";$("#fm").textContent="25 minutos cumpridos. Isso é disciplina. Pausa de 5 minutos e volte.";conf()}},1000)};
+$("#tbr").onclick=()=>{clearInterval(iv);iv=null;tm=TT;tdraw();$("#tb").textContent="Iniciar foco";$("#fm").textContent=""};
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&iv){S.dist++;save();$("#fm").textContent=`Você saiu da aba durante o foco (${S.dist}ª distração registrada). Volte e termine o que começou.`;coach("Saiu da aba no meio do foco? Celular e redes sociais podem esperar 25 minutos.")}});
+
+/* ---------- cores: demo ---------- */
+const DEMO="She|p always|d drinks|v hot|a coffee|n in|r the morning.|n";
+const dm=$("#demo");function demo(){dm.innerHTML=paint(DEMO)+'<small>Toque para ouvir · passe o mouse nas palavras</small>'}demo();dm.onclick=()=>{say(plain(DEMO));demo()};
+if("IntersectionObserver" in window){new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){demo()}}),{threshold:.6}).observe(dm);
+  const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){scramble(e.target);so.unobserve(e.target)}}),{threshold:1});$$("main h2").forEach(h=>so.observe(h))}
+
+/* ---------- hero: título rotativo, digitação, marquee, campo de palavras ---------- */
+(()=>{const r=$("#rot"),n=r.children.length;let k=0;if(!RM)setInterval(()=>{k=(k+1)%n;r.style.transform=`translateY(${-k*1.04}em)`},2400)})();
+const W=["Hello! I am ready.","Eu estou pronto.","I can do it.","Eu consigo.","Focus. Discipline. English."];let wi=0,ci=0;
+(function t(){const w=W[wi];$("#ty").textContent=w.slice(0,ci++);if(ci>w.length+14){ci=0;wi=(wi+1)%W.length}setTimeout(t,ci>w.length?70:85)})();
+(()=>{const ws="verb·pronoun·noun·adjective·I am·you are·she works·they went·I will·have you ever·if I were you·discipline·focus·no excuses".split("·");
+  const h=ws.map((w,k)=>`<span>${w}</span>`).join("");$("#mqd").innerHTML=h+h})();
+(()=>{const c=$("#fx"),x=c.getContext("2d"),words="the is are was have will can do I you she they verb noun if would been".split(" ");let W2,H,P=[],mx=0,my=0;
+  function rs(){const dpr=Math.min(2,devicePixelRatio||1);W2=c.clientWidth;H=c.clientHeight;c.width=W2*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+    P=Array.from({length:Math.round(W2/34)},()=>({w:rnd(words),x:Math.random()*W2,y:Math.random()*H,z:.3+Math.random()*.9,v:.15+Math.random()*.35}))}
+  function draw(){x.clearRect(0,0,W2,H);const fg=getComputedStyle(document.documentElement).getPropertyValue("--fg").trim();x.fillStyle=fg;
+    P.forEach(p=>{if(!RM){p.y-=p.v*p.z;if(p.y<-20){p.y=H+20;p.x=Math.random()*W2}}x.globalAlpha=.05+p.z*.07;x.font=`${600} ${Math.round(12+p.z*16)}px "Bricolage Grotesque",sans-serif`;
+      x.fillText(p.w,p.x+mx*p.z*18,p.y+my*p.z*12)});x.globalAlpha=1;if(!RM&&vis)requestAnimationFrame(draw)}
+  let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!RM)requestAnimationFrame(draw)}).observe(c);
+  addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});addEventListener("resize",()=>{rs();RM&&draw()});rs();draw()})();
+
+/* ---------- botões magnéticos e barra de rolagem ---------- */
+if(!RM&&matchMedia("(hover:hover)").matches)$$(".mag").forEach(b=>{b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener("pointerleave",()=>b.style.transform="")});
+addEventListener("scroll",()=>{const h=document.documentElement;$("#sp").style.transform=`scaleX(${h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)})`},{passive:true});
+
+/* ---------- tema ---------- */
+$("#th").onclick=()=>{const d=document.documentElement,cur=d.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");d.dataset.theme=cur==="dark"?"light":"dark";try{localStorage.setItem("w_th",d.dataset.theme)}catch(e){}};
+try{const t=localStorage.getItem("w_th");if(t)document.documentElement.dataset.theme=t}catch(e){}
+
+
+/* ---------- biblioteca ---------- */
+const BOOKS=[
+{id:"fluency",f:"fluency-iniciantes.pdf",t:"Apostila de Inglês para Iniciantes",au:"Fluency Academy",tp:"Apostila com exercícios e gabarito",lv:"A1 · Iniciante",k:"ini",pg:30,m:[1,2,3,4,5],tg:["cumprimentos e alfabeto","verbo to be","pronomes e família","artigos, plurais e demonstrativos","números, idade e preços","dias, meses e horas","presente simples","there is / there are","preposições","can","presente contínuo","passado"],n:"12 unidades de duas páginas: explicação, vocabulário, o erro mais comum de brasileiros, exercícios e gabarito. A melhor companhia para os módulos 1 a 5."},
+{id:"clique",f:"ingles-para-iniciantes.pdf",t:"Inglês para Iniciantes · Módulo I",au:"Clique Apostilas",tp:"Apostila",lv:"A1 · Iniciante",k:"ini",pg:48,m:[1,2],tg:["alfabeto","saudações","conversação","inglês americano x britânico","pronomes","verbos","artigos","substantivos","adjetivos","cores e números","dias e meses","horas e datas","comidas","profissões","expressões do dia a dia"],n:"Vocabulário do dia a dia organizado por tema. Use para reforçar os módulos 1 e 2."},
+{id:"facil",f:"ingles-facil-exercicios.pdf",t:"Inglês Fácil · Exercícios Básico",au:"Listas de exercícios com glossário",tp:"Caderno de exercícios",lv:"A1–A2 · Básico",k:"bas",pg:57,m:[1,2,3,4,5],tg:["subject pronouns","verbo to be","can","there is / there are","simple present","present continuous","simple past","plural","imperativo","futuro"],n:"Só prática: completar lacunas e diálogos, com glossário em cada lista. Faça uma lista depois de cada aula do site."},
+{id:"caderno",f:"caderno-atividades-1-ano.pdf",t:"Caderno de Atividades · Inglês no 1º Ano do Fundamental",au:"Jessica F. N. da Cruz · LEDEN / CAp-UERJ",y:2019,tp:"Caderno de atividades",lv:"Pré-A1 · Infantil",k:"ini",pg:45,m:[1,2],tg:["family","school","school objects","fruits","feelings and colors","animals"],n:"Feito para crianças, com atividades ilustradas. Bom para revisar vocabulário básico ou estudar com alguém mais novo."},
+{id:"furtado",f:"ingles-basico-manual.pdf",t:"Inglês Básico · Manual do Formador",au:"Paulo Furtado, Susana Matias e Susanne de Graaf · ISLA Bragança",tp:"Manual com exercícios",lv:"A1–A2 · Básico",k:"bas",pg:86,m:[1,2,3,4],tg:["11 unidades de exercícios","notas de apoio","glossário","estudo a distância"],n:"Português de Portugal, escrito para professores. O que interessa são os exercícios das unidades 1 a 11."},
+{id:"avancado",f:"curso-intermediario-avancado.pdf",t:"Curso Intermediário e Avançado 1",au:"Prof. Guilherme Araújo · Centro Científico Conhecer",tp:"Curso EAD",lv:"B1–B2 · Intermediário/Avançado",k:"int",pg:52,m:[6,7,8,10],tg:["adverbs","simple present","present continuous","present perfect","present perfect continuous","grammar focus"],n:"Intermediate 1 a 3 e Advanced 1 (360 h/a). Comece depois do módulo 6."},
+{id:"leitura",f:"leitura-instrumental.pdf",t:"Inglês para Leitura Instrumental",au:"Apostila 2022 · Eixo Comunicação",tp:"Apostila de curso",lv:"Leitura instrumental",k:"prova",pg:79,m:[7,10],tg:["cognatos","skimming","scanning","prefixos","sufixos","grupos nominais","tempos verbais na leitura"],n:"Técnicas para ler textos acadêmicos sem traduzir palavra por palavra. Combina com as aulas 61 a 63 e 96."},
+{id:"enem",f:"guia-enem.pdf",t:"Guia Prático de Interpretação de Textos em Inglês para o ENEM",au:"Guia de estudo",tp:"Guia com exercícios comentados",lv:"ENEM",k:"prova",pg:20,m:[7,10],tg:["skimming","scanning","leitura aprofundada","linking words","falsos cognatos","vocabulário temático","exercícios comentados"],n:"As 5 questões de inglês do ENEM são só interpretação. Leia antes da aula 97."},
+{id:"concursos",f:"ingles-concursos.pdf",t:"Apostila de Inglês para Concursos",au:"Apostilas Objetiva · Escriturário Banco do Brasil",y:2015,tp:"Resumo para concurso",lv:"Concursos",k:"prova",pg:10,m:[2,3,5,6,10],tg:["classes gramaticais","nouns e plurais","prepositions","todos os pronomes","simple present","simple past","verbos irregulares","verb to be","present continuous","simple future","adverbs","present perfect","numbers","textos"],n:"Resumo da gramática cobrada em banca, com textos e exercícios. Use na reta final, junto com a aula 98."}
+];
+const STN={want:"Quero ler",read:"Lendo",done:"Lido"};
+if(!S.books||typeof S.books!=="object")S.books={};
+const curMod=()=>Math.ceil(nextL()/10);
+let LF="all";
+function shelf(){const cm=curMod();$("#shelf").innerHTML=BOOKS.map((b,k)=>{const now=b.m.includes(cm),st=S.books[b.id];
+  return`<button class="bk" data-b="${k}" data-k="${b.k}" data-now="${now?1:0}" style="--i:${k}" aria-label="${esc(b.t)}">
+  <div class="cv p${k%5}${k%3===1?" inv":""}"><span class="pt0"></span>${now?'<span class="now">PARA AGORA</span>':""}<span class="lvb">${esc(b.lv)}</span><span class="big">${pad(k+1)}</span><span class="ttl">${esc(b.t)}</span></div>
+  <div class="meta"><b>${esc(b.au.split(" · ")[0])}</b>${b.pg?b.pg+" páginas · ":""}módulos ${b.m.join(", ")}${st?`<br><span class="st">${STN[st]}</span>`:""}</div></button>`}).join("");
+  filt();const v=Object.values(S.books);$("#lc").textContent=`${v.filter(x=>x==="done").length} lidos · ${v.filter(x=>x==="read").length} lendo · ${BOOKS.length} livros`}
+function filt(){$$(".bk").forEach(b=>b.classList.toggle("hide",!(LF==="all"||(LF==="now"?b.dataset.now==="1":b.dataset.k===LF))))}
+$("#lf").addEventListener("click",e=>{const f=e.target.closest(".fch");if(!f)return;LF=f.dataset.f;$$(".fch").forEach(x=>x.classList.toggle("on",x===f));filt()});
+$("#shelf").addEventListener("click",e=>{const b=e.target.closest(".bk");if(b)openBook(+b.dataset.b,e)});
+function openBook(k,e){const b=BOOKS[k],cm=curMod();
+  openOv(bar("Biblioteca · livro "+pad(k+1),0)+`<div class="ovbody wrap"><div class="bkd">
+   <div class="cvw"><div class="cv p${k%5}${k%3===1?" inv":""}"><span class="pt0"></span><span class="lvb">${esc(b.lv)}</span><span class="big">${pad(k+1)}</span><span class="ttl">${esc(b.t)}</span></div></div>
+   <div><span class="kick">${esc(b.tp)}</span><h3 id="lt" style="font-size:clamp(1.8rem,4.6vw,2.8rem)">${esc(b.t)}</h3>
+    <p class="rule" style="font-size:1.05rem">${esc(b.n)}</p>
+    <dl class="dl"><dt>Autoria</dt><dd>${esc(b.au)}${b.y?" · "+b.y:""}</dd><dt>Nível</dt><dd>${esc(b.lv)}</dd>${b.pg?`<dt>Páginas</dt><dd>${b.pg}</dd>`:""}<dt>Módulos</dt><dd>${b.m.map(m=>`${m} · ${MODS[m-1]}`).join("<br>")}</dd></dl>
+    <span class="kick">Assuntos</span><div class="tags">${b.tg.map((t,i)=>`<span class="tag" style="--i:${i}">${esc(t)}</span>`).join("")}</div>
+    <div class="row" style="margin:0 0 20px"><button class="btn" id="readb">Ler o livro →</button>${S.pages&&S.pages[b.id]?`<span class="hint" style="align-self:center">Você parou na página ${S.pages[b.id]}</span>`:""}</div>
+    <span class="kick">Seu status</span><div class="seg" id="bst">${Object.entries(STN).map(([v,l])=>`<button data-v="${v}" class="${S.books[b.id]===v?"on":""}">${l}</button>`).join("")}</div>
+    <p class="msg" id="bm">${b.m.includes(cm)?`Este livro combina com o módulo ${cm}, o seu módulo atual.`:b.m[0]>cm?`Ainda não é a hora: ele começa no módulo ${b.m[0]}. Termine o módulo ${cm} antes.`:"Você já passou por estes módulos. Use para revisar."}</p>
+    <div class="also">Abrir no mapa: ${b.m.map(m=>`<button data-m="${m}">Módulo ${m}</button>`).join("")}</div>
+   </div></div></div>`,e);scramble($("#lt"));
+  $("#bst").onclick=ev=>{const t=ev.target.closest("button");if(!t)return;const v=t.dataset.v;S.books[b.id]=S.books[b.id]===v?undefined:v;if(!S.books[b.id])delete S.books[b.id];save();
+    $$("#bst button").forEach(x=>x.classList.toggle("on",x.dataset.v===S.books[b.id]));
+    $("#bm").textContent=S.books[b.id]==="done"?"Livro lido. Isso é disciplina. Escolha o próximo na estante.":S.books[b.id]==="read"?"Lendo. Meta: 10 páginas por dia, depois das aulas.":S.books[b.id]==="want"?"Anotado. Querer ler não é ler: comece ainda esta semana.":"Status removido.";
+    if(S.books[b.id]==="done")conf(ev.clientX,ev.clientY);shelf()};
+  $("#readb").onclick=ev=>{closeOv();setTimeout(()=>openReader(k,ev),RM?0:780)};
+  ov.querySelector(".also").onclick=ev=>{const t=ev.target.closest("button");if(!t)return;closeOv();setTimeout(()=>document.getElementById("mods").children[t.dataset.m-1].scrollIntoView({behavior:RM?"auto":"smooth",block:"center"}),RM?0:780)}}
+function alsoHTML(i){const m=Math.ceil(i/10),bs=BOOKS.map((b,k)=>[b,k]).filter(([b])=>b.m.includes(m)).slice(0,4);
+  return bs.length?`<div class="also">Leia também: ${bs.map(([b,k])=>`<button data-bk="${k}">${esc(b.t.split(" · ")[0].split(":")[0])}</button>`).join("")}</div>`:""}
+ov.addEventListener("click",e=>{const t=e.target.closest("[data-bk]");if(!t)return;const k=+t.dataset.bk;closeOv();setTimeout(()=>openBook(k,e),RM?0:800)});
+
+/* ---------- leitor de PDF ---------- */
+const PDF_DIR="livros/";
+const PDF_OK=new Set(["fluency","clique","facil","caderno","furtado","avancado","leitura","enem","concursos"]);
+const PDFJS_BASE="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/";
+let PDFJS=null;
+async function pdfjs(){if(PDFJS)return PDFJS;const[lib,wk]=await Promise.all([import(PDFJS_BASE+"pdf.min.mjs"),import(PDFJS_BASE+"pdf.worker.min.mjs")]);
+  globalThis.pdfjsWorker=wk;lib.GlobalWorkerOptions.workerSrc=PDFJS_BASE+"pdf.worker.min.mjs";PDFJS=lib;return lib}
+if(!S.pages||typeof S.pages!=="object")S.pages={};
+function openReader(k,e){const b=BOOKS[k];let doc=null,pg=S.pages[b.id]||1,zoom=1,busy=false,task=null;
+  openOv(bar("Leitor · "+b.t.split(" · ")[0].split(":")[0],0)+`<div class="ovbody wrap" style="max-width:1000px">
+   <span class="kick">Livro ${pad(k+1)} · ${esc(b.lv)}</span><h3 id="lt" style="font-size:clamp(1.6rem,4vw,2.4rem)">${esc(b.t)}</h3>
+   <div class="rd-tools" id="rdt" hidden>
+     <button class="btn ghost sm" id="rp" aria-label="Página anterior">← Anterior</button>
+     <span class="pg">Página <input type="number" id="rn" min="1" value="1" aria-label="Número da página"> de <b id="rt">–</b></span>
+     <button class="btn ghost sm" id="rx" aria-label="Próxima página">Próxima →</button>
+     <button class="btn ghost sm" id="rzm" aria-label="Diminuir zoom">−</button><button class="btn ghost sm" id="rzp" aria-label="Aumentar zoom">+</button>
+     <a class="btn ghost sm" id="rnew" href="${PDF_DIR+b.f}" target="_blank" rel="noopener" hidden>Abrir em nova aba</a>
+   </div>
+   <div class="rd-prog" id="rpg" hidden><i></i></div>
+   <p class="msg" id="rm"></p>
+   <div class="rd-stage" id="rs"><div class="spin" aria-label="Carregando"></div></div></div>`,e);scramble($("#lt"));
+  if(!S.books[b.id]){S.books[b.id]="read";save()}
+  const stage=$("#rs"),msg=$("#rm");
+  function picker(why){stage.innerHTML=`<div class="rd-empty"><strong style="font-size:1.15rem">Escolha o PDF deste livro.</strong>
+    <p class="hint" style="font-size:.95rem">${why}</p>
+    <p class="hint" style="font-size:.95rem">Para abrir direto, coloque o arquivo na pasta <code>${PDF_DIR}</code> ao lado do site com o nome <code>${b.f}</code>.</p>
+    <span class="btn filebtn" style="margin-top:10px">Escolher PDF no computador<input type="file" accept="application/pdf,.pdf" id="rf" aria-label="Escolher PDF"></span></div>`;
+    $("#rf").onchange=async ev=>{const f=ev.target.files[0];if(!f)return;stage.innerHTML='<div class="spin"></div>';try{load(await (await pdfjs()).getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise,false)}catch(err){picker("Não consegui ler esse arquivo. Confira se é um PDF válido.")}}}
+  function load(d,hosted){doc=d;$("#rdt").hidden=false;$("#rpg").hidden=false;$("#rnew").hidden=!hosted;$("#rt").textContent=d.numPages;$("#rn").max=d.numPages;
+    if(pg>d.numPages)pg=1;msg.textContent=S.pages[b.id]>1?`De volta à página ${pg}. Continue de onde parou.`:"Meta: 10 páginas por dia. Comece.";render(0)}
+  async function render(dir){if(!doc||busy)return;busy=true;try{const page=await doc.getPage(pg),dpr=Math.min(2,devicePixelRatio||1);
+    const w=Math.min(stage.clientWidth||800,900),v0=page.getViewport({scale:1}),sc=w/v0.width*zoom,vp=page.getViewport({scale:sc*dpr});
+    const c=document.createElement("canvas");c.width=vp.width;c.height=vp.height;c.style.width=vp.width/dpr+"px";c.style.height=vp.height/dpr+"px";c.setAttribute("aria-label",`Página ${pg}`);
+    task=page.render({canvasContext:c.getContext("2d"),viewport:vp});await task.promise;
+    if(dir&&!RM)c.className=dir>0?"fwd":"bwd";stage.replaceChildren(c);
+    $("#rn").value=pg;$("#rpg i").style.width=(pg/doc.numPages*100)+"%";S.pages[b.id]=pg;save();
+    if(pg===doc.numPages&&S.books[b.id]!=="done")msg.textContent="Última página. Leu tudo mesmo? Então marque como lido na estante.";
+    else if(dir>0&&pg%10===0)msg.textContent=`${pg} páginas. Isso é constância.`}catch(err){msg.textContent="Erro ao desenhar a página. Tente de novo."}busy=false}
+  const go=d=>{if(!doc)return;const n=Math.min(doc.numPages,Math.max(1,pg+d));if(n!==pg){pg=n;render(d)}else bump(stage,"shake")};
+  $("#rp").onclick=()=>go(-1);$("#rx").onclick=()=>go(1);
+  $("#rn").onchange=ev=>{const n=Math.min(doc.numPages,Math.max(1,parseInt(ev.target.value)||1));const d=n-pg;pg=n;render(Math.sign(d))};
+  $("#rzm").onclick=()=>{zoom=Math.max(.5,zoom-.2);render(0)};$("#rzp").onclick=()=>{zoom=Math.min(3,zoom+.2);render(0)};
+  const key=ev=>{if(ov.hidden||!doc){removeEventListener("keydown",key);return}if(document.activeElement.tagName==="INPUT")return;if(ev.key==="ArrowRight")go(1);if(ev.key==="ArrowLeft")go(-1)};addEventListener("keydown",key);
+  let tx=null;stage.addEventListener("touchstart",ev=>tx=ev.touches[0].clientX,{passive:true});stage.addEventListener("touchend",ev=>{if(tx==null||zoom>1)return;const dx=ev.changedTouches[0].clientX-tx;if(Math.abs(dx)>60)go(dx<0?1:-1);tx=null});
+  (async()=>{let lib;try{lib=await pdfjs()}catch(err){stage.innerHTML='<div class="rd-empty"><strong>O leitor não carregou.</strong><p class="hint">Ele precisa de internet na primeira vez. Verifique a conexão e abra o livro de novo.</p></div>';return}
+    if(location.protocol==="file:"){picker("O site foi aberto direto do computador, e assim o navegador não deixa ler a pasta livros/ sozinho.");return}
+    try{load(await lib.getDocument({url:PDF_DIR+b.f}).promise,true)}catch(err){picker(PDF_OK.has(b.id)?"Não consegui baixar o PDF agora. Confira a internet e tente de novo, ou escolha o arquivo no computador.":"Este livro chegou só como texto, sem o PDF original, por isso ainda não está no site.")}})()}
+shelf();
+tdraw();ui();
+</script>
+
+</body></html>
